@@ -2,6 +2,9 @@
 
 #include <fstream>
 #include <filesystem>
+#include <memory>
+#include <string>
+#include <vector>
 
 
 // simulator_simulations.cpp
@@ -17,6 +20,9 @@ std::filesystem::path create_and_get_sot_simulation_dir(
     float forgetting_factor,
     bool is_example=false);
 std::string get_sot_simulation_file_name(double knight_probability, std::string file_ext);
+
+// file_ops_avg_sigmas.cpp
+std::unique_ptr<std::vector<std::string>> get_file_names(const std::filesystem::path& dir_path);
 
 // Common
 std::string add_file_ext(std::string filename, std::string extension);
