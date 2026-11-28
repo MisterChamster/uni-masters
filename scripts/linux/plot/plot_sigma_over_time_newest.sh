@@ -5,7 +5,7 @@ set -e
 PROJECT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../../.." && pwd)"
 cd "$PROJECT_DIR"
 
-# Get last made dir in esot simulations
+# Get last made dir in sot simulations
 SOT_PARENT_DIR="$PROJECT_DIR"/output/sigma_over_time
 START_AT_NTH_CHAR=49
 LATEST_DIR=$(
