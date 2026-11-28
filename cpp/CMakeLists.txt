@@ -8,7 +8,7 @@ project(Triangle_n
 
 add_executable(main_testing
     # app
-    src/app_testing/main_testing.cpp
+    src/apps/app_testing/main_testing.cpp
 
     # board
     src/board/board.cpp
@@ -32,7 +32,7 @@ add_executable(main_testing
 
 add_executable(example_sigma_over_time
     # app
-    src/app_example_sigma_over_time/example_sigma_over_time.cpp
+    src/apps/app_example_sigma_over_time/example_sigma_over_time.cpp
 
     # board
     src/board/board.cpp
@@ -56,7 +56,7 @@ add_executable(example_sigma_over_time
 
 add_executable(sigma_over_time
     # app
-    src/app_sigma_over_time/sigma_over_time.cpp
+    src/apps/app_sigma_over_time/sigma_over_time.cpp
 
     # board
     src/board/board.cpp
