@@ -9,11 +9,12 @@ int main(int argc, char* argv[]) {
     std::cout<<"Path! "<<dir_path<<std::endl;
     // std::cout<<"hOI!"<<std::endl;
 
-    auto files = get_file_names(dir_path);
+    std::unique_ptr<std::vector<std::string>> files = get_file_names(dir_path);
 
-    for (const auto& file : *files)
+    for (const std::string& filename : *files)
     {
-        std::cout<<file<<std::endl;
+        std::filesystem::path file_path = dir_path / filename;
+        std::cout<<file_path<<std::endl;
     }
 
     return 0;
