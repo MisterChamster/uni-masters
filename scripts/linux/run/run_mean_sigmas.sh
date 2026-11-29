@@ -26,4 +26,4 @@ LATEST_DIR_PATH="$SOT_PARENT_DIR"/"$LATEST_DIR_NAME"
 
 
 BUILD_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../../../build" && pwd)"
-"$BUILD_DIR"/avg_sigmas "$LATEST_DIR_PATH"
+"$BUILD_DIR"/mean_sigmas "$LATEST_DIR_PATH"

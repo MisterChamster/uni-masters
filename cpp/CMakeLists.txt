@@ -78,7 +78,7 @@ add_executable(sigma_over_time
     src/common/utils.cpp
 )
 
-add_executable(avg_sigmas
+add_executable(mean_sigmas
     # app
     src/apps/app_avg_sigmas/average_sigmas.cpp
 
@@ -98,7 +98,7 @@ add_executable(avg_sigmas
 target_compile_features(main_testing PRIVATE cxx_std_17)
 target_compile_features(example_sigma_over_time PRIVATE cxx_std_17)
 target_compile_features(sigma_over_time PRIVATE cxx_std_17)
-target_compile_features(avg_sigmas PRIVATE cxx_std_17)
+target_compile_features(mean_sigmas PRIVATE cxx_std_17)
 
 # Locate header files
 target_include_directories(main_testing PRIVATE
@@ -107,7 +107,7 @@ target_include_directories(example_sigma_over_time PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_include_directories(sigma_over_time PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/include)
-target_include_directories(avg_sigmas PRIVATE
+target_include_directories(mean_sigmas PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
 # Exec locations
@@ -117,5 +117,5 @@ set_target_properties(example_sigma_over_time PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/../build")
 set_target_properties(sigma_over_time PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/../build")
-set_target_properties(avg_sigmas PROPERTIES
+set_target_properties(mean_sigmas PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/../build")
