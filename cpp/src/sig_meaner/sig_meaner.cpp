@@ -28,9 +28,10 @@ void SigMeaner::calc_write_sigma_means(
     std::filesystem::path mean_sigma_filepath = get_mean_sigma_file(data_dir_path);
     std::cout<<"mean_sigma_filepath: "<<mean_sigma_filepath<<std::endl;
 
-    for (const std::string& filename : *files)
-    {
-        std::filesystem::path file_path = data_dir_path / filename;
-        std::cout<<file_path<<std::endl;
+    for (const std::string& filename : *files) {
+        std::filesystem::path data_file_path = data_dir_path / filename;
+        std::cout<<data_file_path<<std::endl;
+        double curr_mean_sigma = get_mean_sigma(data_file_path, first_sigma_n, last_sigma_n);
+        write_mean_sigma(mean_sigma_filepath, curr_mean_sigma);
     }
 }
