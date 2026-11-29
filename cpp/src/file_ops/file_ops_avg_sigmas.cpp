@@ -5,6 +5,7 @@
 #include <vector>
 
 #include "file_ops.h"
+#include "config.hpp"
 
 
 std::unique_ptr<std::vector<std::string>> get_file_names(
@@ -22,4 +23,12 @@ std::unique_ptr<std::vector<std::string>> get_file_names(
         std::sort(files->begin(), files->end());
 
     return files;
+}
+
+std::filesystem::path get_mean_sigma_file(
+        const std::filesystem::path& dir_path) {
+    std::string filename = config::MEAN_SIGMA_FILE_NAME + "." + config::MEAN_SIGMA_FILE_EXT;
+    std::filesystem::path mean_sigma_filepath = dir_path / filename;
+
+    return mean_sigma_filepath;
 }

@@ -27,6 +27,8 @@ std::string get_sot_simulation_file_name(
 std::unique_ptr<std::vector<std::string>> get_file_names(
     const std::filesystem::path& dir_path,
     bool sorted);
+std::filesystem::path get_mean_sigma_file(
+    const std::filesystem::path& dir_path);
 
 // Common
 std::string add_file_ext(std::string filename, std::string extension);
