@@ -16,13 +16,13 @@ double SigMeaner::get_mean_sigma(
     // Simulator simulator = Simulator();
     SOTDataFile data_file = SOTDataFile(data_file_path);
     double mean_sigma = data_file.get_mean_sigma_from_file(first_sigma_n, last_sigma_n);
-    return 1.0;
+    return mean_sigma;
 }
 
 void SigMeaner::write_mean_sigma(
         std::filesystem::path out_file_path,
         double avg_sigma) {
-    std::cout<<"Average sigma: "<<avg_sigma<<std::endl;
+    std::cout<<"HELOI WRITER\n"<<std::endl;
 }
 
 void SigMeaner::calc_write_sigma_means(
@@ -38,6 +38,7 @@ void SigMeaner::calc_write_sigma_means(
         std::filesystem::path data_file_path = data_dir_path / filename;
         std::cout<<data_file_path<<std::endl;
         double curr_mean_sigma = get_mean_sigma(data_file_path, first_sigma_n, last_sigma_n);
+
         write_mean_sigma(mean_sigma_filepath, curr_mean_sigma);
     }
 }

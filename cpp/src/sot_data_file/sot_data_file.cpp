@@ -19,21 +19,18 @@ double SOTDataFile::get_mean_sigma_from_file_until_end(
     double line_val;
 
     while (std::getline(file, line)) {
-        std::cout << line << '\n';
-        // Format line!!
-        line_val = 1;//std::stod(line);
+        std::cout<<line<<'\n';
+        line_val = std::stod(line);
         sigma_sum += line_val;
         sigmas_count++;
     }
 
-    std::cout<<"sigma_sum:    "<<sigma_sum<<std::endl;
-    std::cout<<"sigmas_added: "<<sigmas_count<<std::endl;
+    double mean_sigma = sigma_sum / sigmas_count;
 
-    // MORE CODE HERE IT COMESS
-    // Read file until the end and get sigma from them.
-    // Add them to sigma_sum and get mean
+    // std::cout<<"sigma_sum:    "<<sigma_sum<<std::endl;
+    // std::cout<<"sigmas_added: "<<sigmas_count<<std::endl;
 
-    return 1.0;
+    return mean_sigma;
 }
 
 double SOTDataFile::get_mean_sigma_from_file_until(
@@ -58,8 +55,10 @@ double SOTDataFile::get_mean_sigma_from_file(
     double mean_sigma;
     if (last_sigma_n == -1) {
         mean_sigma = get_mean_sigma_from_file_until_end(file);
+        std::cout<<"mean_sigma1:  "<<mean_sigma<<std::endl;
     } else {
         mean_sigma = get_mean_sigma_from_file_until(file, last_sigma_n);
+        std::cout<<"mean_sigma2:  "<<mean_sigma<<std::endl;
     }
 
     return mean_sigma;
