@@ -80,7 +80,7 @@ add_executable(sigma_over_time
 
 add_executable(mean_sigmas
     # app
-    src/apps/app_avg_sigmas/average_sigmas.cpp
+    src/apps/app_mean_sigmas/mean_sigmas.cpp
 
     # file operations
     src/file_ops/file_ops_common.cpp
