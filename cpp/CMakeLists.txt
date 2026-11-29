@@ -82,18 +82,6 @@ add_executable(avg_sigmas
     # app
     src/apps/app_avg_sigmas/average_sigmas.cpp
 
-    # board
-    src/board/board.cpp
-    # src/board/board_printers.cpp
-    src/board/board_construct_reset.cpp
-    src/board/board_node.cpp
-
-    # simulator
-    src/simulator/simulator.cpp
-    src/simulator/simulator_construct_reset.cpp
-    src/simulator/simulator_simulations.cpp
-    src/simulator/sigma_calc.cpp
-
     # file operations
     src/file_ops/file_ops_common.cpp
     src/file_ops/file_ops_sot_simulations.cpp
