@@ -16,7 +16,7 @@ private:
         double avg_sigma);
 
 public:
-    void create_sigma_means_file(
+    void calc_write_sigma_means(
         std::filesystem::path data_dir_path,
         int first_sigma_n,
         int last_sigma_n = config::SIGMA_MEANS_TILL_END);

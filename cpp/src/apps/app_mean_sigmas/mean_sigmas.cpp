@@ -12,7 +12,7 @@ int main(int argc, char* argv[]) {
     int first_sigma_n = 300;
 
     SigMeaner sigmeaner;
-    sigmeaner.create_sigma_means_file(dir_path, first_sigma_n);
+    sigmeaner.calc_write_sigma_means(dir_path, first_sigma_n);
 
     return 0;
 }

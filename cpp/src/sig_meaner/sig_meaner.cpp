@@ -19,7 +19,7 @@ void SigMeaner::write_mean_sigma(
 
 }
 
-void SigMeaner::create_sigma_means_file(
+void SigMeaner::calc_write_sigma_means(
         std::filesystem::path data_dir_path,
         int first_sigma_n,
         int last_sigma_n) {
