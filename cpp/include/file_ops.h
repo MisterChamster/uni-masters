@@ -19,7 +19,9 @@ std::filesystem::path create_and_get_sot_simulation_dir(
     int turns_count,
     float forgetting_factor,
     bool is_example=false);
-std::string get_sot_simulation_file_name(double knight_probability, std::string file_ext);
+std::string get_sot_simulation_file_name(
+    double knight_probability,
+    std::string file_ext);
 
 // file_ops_avg_sigmas.cpp
 std::unique_ptr<std::vector<std::string>> get_file_names(
