@@ -7,20 +7,22 @@
 #include "sot_data_file.h"
 
 
-// Creates an instance of sot data file and uses its method to get
-// mean sigma from file
+// Creates an instance of sot data file and uses its 
+// method to get mean sigma from file
 double SigMeaner::get_mean_sigma(
         std::filesystem::path data_file_path,
         int first_sigma_n,
         int last_sigma_n) {
-    SOTDataFile data_file(data_file_path);
+    // Simulator simulator = Simulator();
+    SOTDataFile data_file = SOTDataFile(data_file_path);
+    double mean_sigma = data_file.get_mean_sigma_from_file(first_sigma_n, last_sigma_n);
     return 1.0;
 }
 
 void SigMeaner::write_mean_sigma(
         std::filesystem::path out_file_path,
         double avg_sigma) {
-
+    std::cout<<"Average sigma: "<<avg_sigma<<std::endl;
 }
 
 void SigMeaner::calc_write_sigma_means(
