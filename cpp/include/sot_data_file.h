@@ -11,7 +11,6 @@ private:
     std::filesystem::path filepath;
 
 public:
-    SOTDataFile();
     SOTDataFile(std::filesystem::path in_filepath);
 
     double get_mean_sigma_from_file(

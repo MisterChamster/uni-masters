@@ -4,8 +4,6 @@
 #include "sot_data_file.h"
 
 
-SOTDataFile::SOTDataFile() {
-}
 
 
 SOTDataFile::SOTDataFile(std::filesystem::path in_filepath) {
