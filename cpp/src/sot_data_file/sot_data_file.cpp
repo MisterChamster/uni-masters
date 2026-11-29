@@ -37,22 +37,22 @@ double SOTDataFile::get_mean_sigma_from_file_for(
         std::ifstream& file,
         int iterations) {
     double sigma_sum = 0;
-    int sigmas_count = 0;
     bool is_eof;
     std::string line;
+    double line_val;
 
     for (int i=0; i<iterations; i++) {
         is_eof = !(std::getline(file, line));
         validate_unexpected_eof(is_eof);
+
+        line_val = std::stod(line);
+        sigma_sum += line_val;
     }
 
+    int sigmas_count = iterations;
+    double mean_sigma = sigma_sum / sigmas_count;
 
-
-    // MORE CODE HERE IT COMESS
-    // Read file until last_sigma_nth line and get
-    // sigma from them. Add them to sigma_sum and get mean
-
-    return 1.0;
+    return mean_sigma;
 }
 
 double SOTDataFile::get_mean_sigma_from_file(
