@@ -22,7 +22,7 @@ double SigMeaner::get_mean_sigma(
 
 void SigMeaner::write_mean_sigma(
         std::filesystem::path out_file_path,
-        double avg_sigma) {
+        double mean_sigma) {
     std::cout<<"HELOI WRITER\n"<<std::endl;
 }
 
