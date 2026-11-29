@@ -33,11 +33,16 @@ std::filesystem::path get_mean_sigma_file(
     return mean_sigma_filepath;
 }
 
+void validate_unexpected_eof(bool is_eof) {
+    if (is_eof) {
+        throw std::runtime_error("Unexpected end of file");
+    }
+}
+
 void skip_n_lines(std::ifstream& file, int lines_to_skip) {
     for (int i=0; i<lines_to_skip; i++) {
         std::string dummy;
-        if (!std::getline(file, dummy)) {
-            throw std::runtime_error("Unexpected end of file");
-        }
+        bool is_eof = !std::getline(file, dummy);
+        validate_unexpected_eof(is_eof);
     }
 }

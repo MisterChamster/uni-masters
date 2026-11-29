@@ -33,6 +33,7 @@ std::filesystem::path get_mean_sigma_file(
 void skip_n_lines(
     std::ifstream& file,
     int lines_to_skip);
+void validate_unexpected_eof(bool is_eof);
 
 // Common
 std::string add_file_ext(
