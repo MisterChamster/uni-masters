@@ -20,4 +20,7 @@ namespace config {
     inline const std::string SOT_FILE_EXT = "txt";
     inline const std::string SOT_OUTS_DIR = "sigma_over_time";
     inline const std::string SOT_DIRNAME_BASE = "sot_simulation";
+
+    // Sigma Meaner
+    inline const int SIGMA_MEANS_TILL_END = -1;
 }
