@@ -2,6 +2,7 @@
 #include <filesystem>
 
 #include "sig_meaner.h"
+#include "config.hpp"
 
 
 int main(int argc, char* argv[]) {
@@ -9,7 +10,7 @@ int main(int argc, char* argv[]) {
     std::cout<<"Path! "<<dir_path<<std::endl;
 
     // Come back here!
-    int first_sigma_n = 300;
+    int first_sigma_n = config::FIRST_SIGMA_N;
 
     SigMeaner sigmeaner;
     sigmeaner.calc_write_sigma_means(dir_path, first_sigma_n);
