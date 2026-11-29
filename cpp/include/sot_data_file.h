@@ -12,11 +12,11 @@ private:
     std::filesystem::path filepath;
 
     // Methods
-    double get_mean_sigma_from_file_until(
-        std::ifstream& file,
-        int last_sigma_n = config::SIGMA_MEANS_TILL_END);
     double get_mean_sigma_from_file_until_end(
         std::ifstream& file);
+    double get_mean_sigma_from_file_for(
+        std::ifstream& file,
+        int iterations);
 
 public:
     // Constructors

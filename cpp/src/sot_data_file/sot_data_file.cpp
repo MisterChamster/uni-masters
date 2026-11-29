@@ -33,11 +33,13 @@ double SOTDataFile::get_mean_sigma_from_file_until_end(
     return mean_sigma;
 }
 
-double SOTDataFile::get_mean_sigma_from_file_until(
+double SOTDataFile::get_mean_sigma_from_file_for(
         std::ifstream& file,
-        int last_sigma_n) {
+        int iterations) {
     double sigma_sum = 0;
     int sigmas_count = 0;
+
+
 
     // MORE CODE HERE IT COMESS
     // Read file until last_sigma_nth line and get
@@ -57,7 +59,8 @@ double SOTDataFile::get_mean_sigma_from_file(
         mean_sigma = get_mean_sigma_from_file_until_end(file);
         std::cout<<"mean_sigma1:  "<<mean_sigma<<std::endl;
     } else {
-        mean_sigma = get_mean_sigma_from_file_until(file, last_sigma_n);
+        int iterations = last_sigma_n - first_sigma_n;
+        mean_sigma = get_mean_sigma_from_file_for(file, iterations);
         std::cout<<"mean_sigma2:  "<<mean_sigma<<std::endl;
     }
 
