@@ -30,8 +30,8 @@ void Simulator::simulate_example_sigma_over_time(
 
     for (double curr_p : config::TEST_P_VALS) {
         std::string filename = get_sot_simulation_file_name(curr_p, file_ext);
+        std::cout<<filename<<std::endl;
         std::filesystem::path file_path = join_path_with_filename(save_dir, filename);
-        std::cout<<file_path<<std::endl;
 
         initialize(board_edge_len, curr_p);
         (this->*move_func)(
@@ -60,8 +60,8 @@ void Simulator::simulate_sigma_over_time(
 
     for (double curr_p : knight_probs) {
         std::string filename = get_sot_simulation_file_name(curr_p, file_ext);
+        std::cout<<filename<<std::endl;
         std::filesystem::path file_path = join_path_with_filename(save_dir, filename);
-        std::cout<<file_path<<std::endl;
 
         initialize(board_edge_len, curr_p);
         move_all_knights_n_out_sigmas(
