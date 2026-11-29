@@ -19,7 +19,7 @@ double SOTDataFile::get_mean_sigma_from_file_until_end(
     double line_val;
 
     while (std::getline(file, line)) {
-        std::cout<<line<<'\n';
+        // std::cout<<line<<'\n';
         line_val = std::stod(line);
         sigma_sum += line_val;
         sigmas_count++;
@@ -38,6 +38,13 @@ double SOTDataFile::get_mean_sigma_from_file_for(
         int iterations) {
     double sigma_sum = 0;
     int sigmas_count = 0;
+    bool is_eof;
+    std::string line;
+
+    for (int i=0; i<iterations; i++) {
+        is_eof = !(std::getline(file, line));
+        validate_unexpected_eof(is_eof);
+    }
 
 
 
