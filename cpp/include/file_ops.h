@@ -22,7 +22,9 @@ std::filesystem::path create_and_get_sot_simulation_dir(
 std::string get_sot_simulation_file_name(double knight_probability, std::string file_ext);
 
 // file_ops_avg_sigmas.cpp
-std::unique_ptr<std::vector<std::string>> get_file_names(const std::filesystem::path& dir_path);
+std::unique_ptr<std::vector<std::string>> get_file_names(
+    const std::filesystem::path& dir_path,
+    bool sorted);
 
 // Common
 std::string add_file_ext(std::string filename, std::string extension);

@@ -7,9 +7,8 @@
 int main(int argc, char* argv[]) {
     std::filesystem::path dir_path = std::filesystem::path(argv[1]);
     std::cout<<"Path! "<<dir_path<<std::endl;
-    // std::cout<<"hOI!"<<std::endl;
 
-    std::unique_ptr<std::vector<std::string>> files = get_file_names(dir_path);
+    std::unique_ptr<std::vector<std::string>> files = get_file_names(dir_path, true);
 
     for (const std::string& filename : *files)
     {
