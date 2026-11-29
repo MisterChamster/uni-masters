@@ -21,7 +21,7 @@ double SOTDataFile::get_mean_sigma_from_file_until_end(
     while (std::getline(file, line)) {
         std::cout << line << '\n';
         // Format line!!
-        line_val = 1//std::stod(line);
+        line_val = 1;//std::stod(line);
         sigma_sum += line_val;
         sigmas_count++;
     }
