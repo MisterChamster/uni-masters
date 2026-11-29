@@ -23,4 +23,7 @@ namespace config {
 
     // Sigma Means
     inline const int SIGMA_MEANS_TILL_END = -1;
+    inline const int FIRST_SIGMA_N = 300;
+    inline const std::string MEAN_SIGMA_FILE_EXT = "csv";
+    inline const std::string MEAN_SIGMA_FILE_NAME = "mean_sigma";
 }
