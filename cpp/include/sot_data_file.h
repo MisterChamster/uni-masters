@@ -12,6 +12,6 @@ public:
     SOTDataFile();
     SOTDataFile(std::filesystem::path in_filepath);
 
-    void set_filepath();
+    void set_filepath(std::filesystem::path in_filepath);
     std::filesystem::path get_filepath();
 };

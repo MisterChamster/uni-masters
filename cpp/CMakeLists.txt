@@ -87,6 +87,9 @@ add_executable(mean_sigmas
     src/file_ops/file_ops_sot_simulations.cpp
     src/file_ops/file_ops_avg_sigmas.cpp
 
+    # sot data file
+    src/sot_data_file/sot_data_file.cpp
+
     # sig meaner
     src/sig_meaner/sig_meaner.cpp
 

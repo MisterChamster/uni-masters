@@ -4,12 +4,16 @@
 
 #include "sig_meaner.h"
 #include "file_ops.h"
+#include "sot_data_file.h"
 
 
+// Creates an instance of sot data file and uses its method to get
+// mean sigma from file
 double SigMeaner::get_mean_sigma(
         std::filesystem::path data_file_path,
         int first_sigma_n,
         int last_sigma_n) {
+    SOTDataFile data_file(data_file_path);
     return 1.0;
 }
 
