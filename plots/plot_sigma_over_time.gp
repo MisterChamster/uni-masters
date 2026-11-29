@@ -5,7 +5,7 @@ set grid
 set key bottom right
 
 files = system("find '" . data_dir . "' -maxdepth 1 -name '*.txt' | sort")
-plot for [file in files] file using 1:2 with lines \
+plot for [file in files] file using 0:1 with lines \
     title system("basename '" . file . "' .txt | sed 's/\.txt$//'")
 
 pause -1
