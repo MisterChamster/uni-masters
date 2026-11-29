@@ -30,6 +30,9 @@ std::unique_ptr<std::vector<std::string>> get_file_names(
     bool sorted);
 std::filesystem::path get_mean_sigma_file(
     const std::filesystem::path& dir_path);
+void skip_n_lines(
+    std::ifstream& file,
+    int lines_to_skip);
 
 // Common
 std::string add_file_ext(
