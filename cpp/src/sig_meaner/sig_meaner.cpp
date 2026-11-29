@@ -6,6 +6,19 @@
 #include "file_ops.h"
 
 
+double SigMeaner::get_mean_sigma(
+        std::filesystem::path data_file_path,
+        int first_sigma_n,
+        int last_sigma_n) {
+    return 1.0;
+}
+
+void SigMeaner::write_mean_sigma(
+        std::filesystem::path out_file_path,
+        double avg_sigma) {
+
+}
+
 void SigMeaner::create_sigma_means_file(
         std::filesystem::path data_dir_path,
         int first_sigma_n,
