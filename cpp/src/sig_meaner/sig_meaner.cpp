@@ -13,9 +13,10 @@ double SigMeaner::get_mean_sigma(
         std::filesystem::path data_file_path,
         int first_sigma_n,
         int last_sigma_n) {
-    // Simulator simulator = Simulator();
     SOTDataFile data_file = SOTDataFile(data_file_path);
-    double mean_sigma = data_file.get_mean_sigma_from_file(first_sigma_n, last_sigma_n);
+    double mean_sigma = data_file.get_mean_sigma_from_file(
+        first_sigma_n,
+        last_sigma_n);
     return mean_sigma;
 }
 
