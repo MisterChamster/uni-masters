@@ -8,11 +8,18 @@
 
 class SOTDataFile {
 private:
+    // Fields
     std::filesystem::path filepath;
 
+    // Methods
+    double get_mean_sigma_from_file_until(
+        int last_sigma_n = config::SIGMA_MEANS_TILL_END);
+
 public:
+    // Constructors
     SOTDataFile(std::filesystem::path in_filepath);
 
+    // Methods
     double get_mean_sigma_from_file(
         int first_sigma_n,
         int last_sigma_n = config::SIGMA_MEANS_TILL_END);
