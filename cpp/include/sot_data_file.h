@@ -4,16 +4,13 @@
 #include <filesystem>
 
 
-class DataFile {
+class SOTDataFile {
 private:
     std::filesystem::path filepath;
 
-    int get_nth_header(int header_n);
-
 public:
-    DataFile();
-    DataFile(std::filesystem::path in_filepath);
-    double* get_file_sigmas();
+    SOTDataFile();
+    SOTDataFile(std::filesystem::path in_filepath);
 
     void set_filepath();
     std::filesystem::path get_filepath();
