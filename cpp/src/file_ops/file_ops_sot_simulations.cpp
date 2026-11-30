@@ -29,8 +29,8 @@ std::string get_sot_simulation_dir_name(
         config::SOT_DIRNAME_BASE;
 
     std::ostringstream oss;
-    oss << 
-        "-" << "edge=" << std::to_string(board_edge_len) << "-" <<
+    oss << "-" <<
+        "edge=" << std::to_string(board_edge_len) << "-" <<
         "turns=" << std::to_string(turns_count) << "-" <<
         "f=" << std::fixed << std::setprecision(3) << forgetting_factor << "-" <<
         "time=" << get_formatted_datetime();

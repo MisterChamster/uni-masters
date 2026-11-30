@@ -25,7 +25,7 @@ std::unique_ptr<std::vector<std::string>> get_file_names(
     return files;
 }
 
-std::filesystem::path get_mean_sigma_file(
+std::filesystem::path get_mean_sigma_filepath(
         const std::filesystem::path& dir_path) {
     std::string filename = config::MEAN_SIGMA_FILE_NAME + "." + config::MEAN_SIGMA_FILE_EXT;
     std::filesystem::path mean_sigma_filepath = dir_path / filename;

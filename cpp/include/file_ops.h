@@ -28,7 +28,7 @@ std::string get_sot_simulation_file_name(
 std::unique_ptr<std::vector<std::string>> get_file_names(
     const std::filesystem::path& dir_path,
     bool sorted);
-std::filesystem::path get_mean_sigma_file(
+std::filesystem::path get_mean_sigma_filepath(
     const std::filesystem::path& dir_path);
 void skip_n_lines(
     std::ifstream& file,
