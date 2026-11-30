@@ -38,12 +38,12 @@ float get_knightprob_from_data_filename(std::string filename);
 
 // Common
 std::string add_file_ext(
-    std::string filename,
-    std::string extension);
+    const std::string& filename,
+    const std::string& extension);
 std::filesystem::path get_project_path(
     char *argv[]);
 void rename_with_datetime(
-    std::filesystem::path &filepath);
+    std::filesystem::path& filepath);
 std::filesystem::path join_path_with_filename(
-    std::filesystem::path sot_outputs_dir,
-    std::string filename);
+    const std::filesystem::path& sot_outputs_dir,
+    const std::string& filename);
