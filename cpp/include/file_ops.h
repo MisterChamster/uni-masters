@@ -34,6 +34,7 @@ void skip_n_lines(
     std::ifstream& file,
     int lines_to_skip);
 void validate_unexpected_eof(bool is_eof);
+float get_knightprob_from_data_filename(std::string filename);
 
 // Common
 std::string add_file_ext(
