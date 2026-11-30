@@ -64,12 +64,11 @@ double SOTDataFile::get_mean_sigma_from_file(
     double mean_sigma;
     if (last_sigma_n == -1) {
         mean_sigma = get_mean_sigma_from_file_until_end(file);
-        std::cout<<"mean_sigma1:  "<<mean_sigma<<std::endl;
     } else {
         int iterations = last_sigma_n - first_sigma_n;
         mean_sigma = get_mean_sigma_from_file_for(file, iterations);
-        std::cout<<"mean_sigma2:  "<<mean_sigma<<std::endl;
     }
+    std::cout<<"Mean sigma: "<<mean_sigma<<std::endl;
 
     return mean_sigma;
 }
