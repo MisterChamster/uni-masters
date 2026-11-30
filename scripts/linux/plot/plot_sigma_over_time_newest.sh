@@ -25,8 +25,8 @@ echo "$LATEST_DIR_NAME"
 
 LATEST_DIR_PATH="$SOT_PARENT_DIR"/"$LATEST_DIR_NAME"
 
-# Plot files from latest dir
 PLOT_FILENAME="plot_sigma_over_time.gp"
 PLOTFILE_PATH=plots/"$PLOT_FILENAME"
 
+# Plot files from latest dir
 gnuplot -e "data_dir='$LATEST_DIR_PATH'" "$PLOTFILE_PATH"
