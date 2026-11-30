@@ -23,7 +23,10 @@ std::string get_sot_simulation_dir_name(
         int turns_count,
         float forgetting_factor,
         bool is_example) {
-    std::string dirname_base = is_example ? config::ESOT_DIRNAME_BASE : config::SOT_DIRNAME_BASE;
+    std::string dirname_base = 
+        is_example ?
+        config::ESOT_DIRNAME_BASE :
+        config::SOT_DIRNAME_BASE;
 
     std::ostringstream oss;
     oss << 

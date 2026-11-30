@@ -65,8 +65,10 @@ void Simulator::move_all_knights_n(
         int forget_after_N_turns,
         float forgetting_factor,
         int omit_sigma_turns) {
-    int n_turns_omit_sigma = (turns_count <= omit_sigma_turns) ?
-                              turns_count : omit_sigma_turns;
+    int n_turns_omit_sigma = (
+        turns_count <= omit_sigma_turns) ?
+        turns_count :
+        omit_sigma_turns;
 
     for (int i=0; i<n_turns_omit_sigma; i++) {
         sigma_calc.reset_vals();
