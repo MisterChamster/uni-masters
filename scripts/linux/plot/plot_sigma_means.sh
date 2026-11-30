@@ -23,7 +23,7 @@ fi
 echo "$LATEST_DIR_NAME"
 
 LATEST_DIR_PATH="$SOT_PARENT_DIR"/"$LATEST_DIR_NAME"
-DATAFILE_PATH="$LATEST_DIR_PATH"/mean_sigma.csv
+DATAFILE_PATH="$LATEST_DIR_PATH"/sigma_means.csv
 
 if [ ! -f "$DATAFILE_PATH" ]; then
     echo "File not found: $DATAFILE_PATH" >&2
