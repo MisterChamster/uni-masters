@@ -13,6 +13,7 @@ private:
         int last_sigma_n = config::SIGMA_MEANS_TILL_END);
     void write_mean_sigma(
         std::filesystem::path out_file_path,
+        float knight_prob,
         double mean_sigma);
 
 public:

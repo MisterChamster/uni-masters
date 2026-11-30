@@ -22,6 +22,7 @@ double SigMeaner::get_mean_sigma(
 
 void SigMeaner::write_mean_sigma(
         std::filesystem::path out_file_path,
+        float knight_prob,
         double mean_sigma) {
     std::cout<<"HELOI WRITER\n"<<std::endl;
 }
@@ -40,6 +41,7 @@ void SigMeaner::calc_write_sigma_means(
         std::cout<<data_file_path<<std::endl;
         double curr_mean_sigma = get_mean_sigma(data_file_path, first_sigma_n, last_sigma_n);
 
-        write_mean_sigma(mean_sigma_filepath, curr_mean_sigma);
+        float knight_prob = get_knightprob_from_data_filename(filename);
+        write_mean_sigma(mean_sigma_filepath, knight_prob, curr_mean_sigma);
     }
 }
