@@ -1,5 +1,6 @@
 #include <iostream>
 #include <filesystem>
+#include <fstream>
 #include <string>
 
 #include "sig_meaner.h"
@@ -24,6 +25,9 @@ void SigMeaner::write_mean_sigma(
         std::filesystem::path out_file_path,
         float knight_prob,
         double mean_sigma) {
+
+    std::ofstream file(out_file_path, std::ios::app);
+    file<<knight_prob<<","<<mean_sigma<<"\n";
     // std::cout<<"HELOI WRITER\n"<<std::endl;
 }
 
