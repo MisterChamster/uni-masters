@@ -23,12 +23,15 @@ std::string get_sot_simulation_dir_name(
         int turns_count,
         float forgetting_factor,
         bool is_example) {
-    std::string dirname_base = is_example ? config::ESOT_DIRNAME_BASE : config::SOT_DIRNAME_BASE;
+    std::string dirname_base = 
+        is_example ?
+        config::ESOT_DIRNAME_BASE :
+        config::SOT_DIRNAME_BASE;
 
     std::ostringstream oss;
-    oss << 
-        "-" << "edge=" << std::to_string(board_edge_len) << "-" <<
-        "turns=" << std::to_string(turns_count) << "-" <<
+    oss << "-" <<
+        "L=" << std::to_string(board_edge_len) << "-" <<
+        "T=" << std::to_string(turns_count) << "-" <<
         "f=" << std::fixed << std::setprecision(3) << forgetting_factor << "-" <<
         "time=" << get_formatted_datetime();
     std::string dirname_add = oss.str();
@@ -58,4 +61,9 @@ std::string get_sot_simulation_file_name(double knight_probability, std::string 
 
     std::string filename_with_ext = add_file_ext(filename, file_ext);
     return filename_with_ext;
+}
+
+float get_knightprob_from_data_filename(std::string filename) {
+    float knight_prob = std::stof(filename.substr(2, filename.find(".txt") - 2));
+    return knight_prob;
 }

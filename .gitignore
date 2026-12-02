@@ -8,3 +8,4 @@ output/sigma_over_time/
 
 .DS_Store
 build_and_run.sh
+/output/deprecated

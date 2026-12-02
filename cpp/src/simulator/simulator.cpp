@@ -24,7 +24,7 @@ void Simulator::move_all_knights(bool forget_now, float forgetting_factor, bool 
     std::mt19937 gen(rd());
     std::uniform_real_distribution<double> dist(0.0, 1.0);
     int total_knights = board.get_total_knights();
-    double control_param = use_sigma ? sigma : config::DEFAULT_CONTROL_PARAM;
+    double control_param = use_sigma ? sigma : config::NO_INFLUENCE_CONTROL_PARAM;
 
     for (int i=0; i<total_knights; i++) {
         BoardNode* knight_address = board.knight_nodes_adresses[i];
@@ -65,8 +65,10 @@ void Simulator::move_all_knights_n(
         int forget_after_N_turns,
         float forgetting_factor,
         int omit_sigma_turns) {
-    int n_turns_omit_sigma = (turns_count <= omit_sigma_turns) ?
-                              turns_count : omit_sigma_turns;
+    int n_turns_omit_sigma = (
+        turns_count <= omit_sigma_turns) ?
+        turns_count :
+        omit_sigma_turns;
 
     for (int i=0; i<n_turns_omit_sigma; i++) {
         sigma_calc.reset_vals();
@@ -89,12 +91,13 @@ void Simulator::move_all_knights_n_out_sigmas(
         float forgetting_factor,
         std::filesystem::path save_path,
         int omit_sigma_turns) {
-    int n_turns_omit_sigma = (turns_count <= omit_sigma_turns) ?
-                              turns_count : omit_sigma_turns;
+    int n_turns_omit_sigma = (
+        turns_count <= omit_sigma_turns) ?
+        turns_count : omit_sigma_turns;
 
     std::ofstream file(save_path, std::ios::app);
     for (int i=0; i<n_turns_omit_sigma; i++) {
-        file<<i<<"\t"<<sigma<<"\n";
+        file<<sigma<<"\n";
         sigma_calc.reset_vals();
         bool perform_forgetting = !(i%forget_after_N_turns) ? true : false;
         move_all_knights(perform_forgetting, forgetting_factor, false);
@@ -103,7 +106,7 @@ void Simulator::move_all_knights_n_out_sigmas(
     update_sigma();
     // Should I handle 0 sigma in second loop?
     for (int i=n_turns_omit_sigma; i<turns_count; i++) {
-        file<<i<<"\t"<<sigma<<"\n";
+        file<<sigma<<"\n";
         bool perform_forgetting = (!(i%forget_after_N_turns)) ? true : false;
         move_all_knights(perform_forgetting, forgetting_factor, true);
         update_sigma();
@@ -116,13 +119,14 @@ void Simulator::TESTmove_all_knights_n_out_sigmas_CALC_OMIT_SIGMA(
         float forgetting_factor,
         std::filesystem::path save_path,
         int omit_sigma_turns) {
-    int n_turns_omit_sigma = (turns_count <= omit_sigma_turns) ?
-                              turns_count : omit_sigma_turns;
+    int n_turns_omit_sigma = (
+        turns_count <= omit_sigma_turns) ?
+        turns_count : omit_sigma_turns;
 
     std::ofstream file(save_path, std::ios::app);
     for (int i=0; i<n_turns_omit_sigma; i++) {
         update_sigma();
-        file<<i<<"\t"<<sigma<<"\n";
+        file<<sigma<<"\n";
         sigma_calc.reset_vals();
         bool perform_forgetting = !(i%forget_after_N_turns) ? true : false;
         move_all_knights(perform_forgetting, forgetting_factor, false);
@@ -131,7 +135,7 @@ void Simulator::TESTmove_all_knights_n_out_sigmas_CALC_OMIT_SIGMA(
     update_sigma();
     // Should I handle 0 sigma in second loop?
     for (int i=n_turns_omit_sigma; i<turns_count; i++) {
-        file<<i<<"\t"<<sigma<<"\n";
+        file<<sigma<<"\n";
         bool perform_forgetting = (!(i%forget_after_N_turns)) ? true : false;
         move_all_knights(perform_forgetting, forgetting_factor, true);
         update_sigma();

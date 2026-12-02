@@ -13,12 +13,13 @@ int main(int argc, char* argv[]) {
 
     std::filesystem::path project_path = get_project_path(argv);
 
-    std::cout<<"Hello arg!!: "<<argv[0]<<std::endl;
-    std::cout<<"Hello arg!!: "<<argv[1]<<std::endl;
-    std::cout<<"Hello arg!!: "<<argv[2]<<std::endl;
-    std::cout<<"Hello arg!!: "<<argv[3]<<std::endl;
-    std::cout<<"Hello arg!!: "<<argv[4]<<std::endl;
-    std::cout<<"Hello arg!!: "<<argv[5]<<std::endl;
+    // std::cout<<"Hello arg!!:          "<<argv[0]<<std::endl;
+    std::cout<<"board_edge_len:       "<<argv[1]<<std::endl;
+    std::cout<<"knight_probability:   "<<argv[2]<<std::endl;
+    std::cout<<"turns_count:          "<<argv[3]<<std::endl;
+    std::cout<<"forgetting_factor:    "<<argv[4]<<std::endl;
+    std::cout<<"forget_after_N_turns: "<<argv[5]<<std::endl;
+    std::cout<<std::endl;
 
     int board_edge_len       = std::stoi(argv[1]);
     float knight_probability = std::stof(argv[2]);
@@ -46,6 +47,5 @@ int main(int argc, char* argv[]) {
 
     // board_ptr->print_board_trianglar_wins(".");
     std::cout<<std::endl;
-    std::cout<<"HDKNFDABSNKCNAKN"<<std::endl;
     return 0;
 }
