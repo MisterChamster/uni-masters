@@ -1,5 +1,6 @@
 #include <fstream>
 #include <filesystem>
+#include <iostream> //tests
 
 #include "file_ops.h"
 #include "utils.h"
@@ -37,4 +38,9 @@ std::filesystem::path create_dir(
     std::filesystem::path new_dir = dir_path / dirname;
     std::filesystem::create_directories(new_dir);
     return new_dir;
+}
+
+void empty_file(const std::filesystem::path& file_path) {
+    std::cout<<"EMPTY.... JUST LIKE MEEEEEE: "<<file_path<<"\n\n";
+    std::ofstream(file_path, std::ios::trunc).close();
 }
