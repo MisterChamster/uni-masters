@@ -6,7 +6,7 @@ PROJECT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../../.." && pwd)"
 cd "$PROJECT_DIR"
 
 SOT_PARENT_DIR="$PROJECT_DIR"/output/sigma_over_time
-START_AT_NTH_CHAR=49
+START_AT_NTH_CHAR=42
 LATEST_DIR_NAME=$(
     find "$SOT_PARENT_DIR" -mindepth 1 -maxdepth 1 -type d |
     sed 's|.*/||' |

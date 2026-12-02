@@ -7,7 +7,7 @@ cd "$PROJECT_DIR"
 
 # Get last made dir in esot simulations
 ESOT_PARENT_DIR="$PROJECT_DIR"/output/example_sigma_over_time
-START_AT_NTH_CHAR=49
+START_AT_NTH_CHAR=42
 LATEST_DIR_NAME=$(
     find "$ESOT_PARENT_DIR" -mindepth 1 -maxdepth 1 -type d |
     sed 's|.*/||' |
