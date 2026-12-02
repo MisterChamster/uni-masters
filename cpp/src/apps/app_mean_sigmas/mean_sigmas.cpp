@@ -2,14 +2,15 @@
 #include <filesystem>
 
 #include "sig_meaner.h"
+#include "file_ops.h"
 #include "config.hpp"
 
 
 int main(int argc, char* argv[]) {
     std::filesystem::path dir_path = std::filesystem::path(argv[1]);
+    create_dir(dir_path, config::MEAN_SIGMA_DIR_NAME);
     std::cout<<"Path! "<<dir_path<<std::endl;
 
-    // Come back here!
     int first_sigma_n = config::FIRST_SIGMA_N;
     int last_sigma_n = -1;
 

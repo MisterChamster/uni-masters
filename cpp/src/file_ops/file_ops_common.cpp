@@ -32,9 +32,9 @@ std::filesystem::path join_path_with_filename(
 }
 
 std::filesystem::path create_dir(
-    const std::filesystem::path& dir_path,
-    const std::string& dirname) {
-        std::filesystem::path new_dir = dir_path / dirname;
-        std::filesystem::create_directories(new_dir);
-        return new_dir;
+        const std::filesystem::path& dir_path,
+        const std::string& dirname) {
+    std::filesystem::path new_dir = dir_path / dirname;
+    std::filesystem::create_directories(new_dir);
+    return new_dir;
 }

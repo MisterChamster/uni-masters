@@ -37,7 +37,9 @@ void SigMeaner::calc_write_sigma_means(
         int last_sigma_n) {
 
     std::unique_ptr<std::vector<std::string>> files = get_file_names(data_dir_path, true);
-    std::filesystem::path mean_sigma_filepath = get_mean_sigma_filepath(data_dir_path);
+
+    std::filesystem::path out_dir_path = create_dir(data_dir_path, config::MEAN_SIGMA_DIR_NAME);
+    std::filesystem::path mean_sigma_filepath = get_mean_sigma_filepath(out_dir_path);
     std::cout<<"mean_sigma_filepath: "<<mean_sigma_filepath<<std::endl;
 
     for (const std::string& filename : *files) {
