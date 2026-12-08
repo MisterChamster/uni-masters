@@ -34,7 +34,8 @@ add_executable(main_testing
 target_compile_features(main_testing PRIVATE cxx_std_17)
 # Locate header files
 target_include_directories(main_testing PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/include)
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/board)
 # Exec locations
 set_target_properties(main_testing PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/../build")
@@ -66,7 +67,8 @@ add_executable(example_sigma_over_time
 )
 target_compile_features(example_sigma_over_time PRIVATE cxx_std_17)
 target_include_directories(example_sigma_over_time PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/include)
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/board)
 set_target_properties(example_sigma_over_time PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/../build")
 
@@ -97,7 +99,8 @@ add_executable(sigma_over_time
 )
 target_compile_features(sigma_over_time PRIVATE cxx_std_17)
 target_include_directories(sigma_over_time PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/include)
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/board)
 set_target_properties(sigma_over_time PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/../build")
 
@@ -123,6 +126,7 @@ add_executable(mean_sigmas
 )
 target_compile_features(mean_sigmas PRIVATE cxx_std_17)
 target_include_directories(mean_sigmas PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/include)
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/board)
 set_target_properties(mean_sigmas PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/../build")
