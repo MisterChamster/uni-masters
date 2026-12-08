@@ -10,6 +10,8 @@ namespace config {
     inline const std::string DEFAULT_MIDSPACE_CHAR = " ";
     inline const std::string OUTPUTS_DIR_NAME = "output";
 
+    inline const int P_PRECISION_IN_FILE_NAMING = 5;
+
     // Example Sigma Over Time
     inline const std::string ESOT_FILE_EXT = "txt";
     inline const std::string ESOT_OUTS_DIR = "example_sigma_over_time";

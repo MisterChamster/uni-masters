@@ -56,7 +56,9 @@ std::filesystem::path create_and_get_sot_simulation_dir(
 
 std::string get_sot_simulation_file_name(double knight_probability, std::string file_ext) {
     std::ostringstream oss;
-    oss << "p=" << std::fixed << std::setprecision(3) << knight_probability;
+    oss << "p="
+        << std::fixed << std::setprecision(config::P_PRECISION_IN_FILE_NAMING)
+        << knight_probability;
     std::string filename = oss.str();
 
     std::string filename_with_ext = add_file_ext(filename, file_ext);
