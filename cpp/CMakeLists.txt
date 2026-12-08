@@ -6,6 +6,7 @@ project(Triangle_n
     LANGUAGES CXX
 )
 
+# ================== TESTING ==================
 add_executable(main_testing
     # app
     src/apps/app_testing/main_testing.cpp
@@ -29,7 +30,17 @@ add_executable(main_testing
     # common
     src/common/utils.cpp
 )
+# Cpp min version
+target_compile_features(main_testing PRIVATE cxx_std_17)
+# Locate header files
+target_include_directories(main_testing PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/include)
+# Exec locations
+set_target_properties(main_testing PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/../build")
 
+
+# ================== EXAMPLE SOT ==================
 add_executable(example_sigma_over_time
     # app
     src/apps/app_example_sigma_over_time/example_sigma_over_time.cpp
@@ -53,7 +64,14 @@ add_executable(example_sigma_over_time
     # common
     src/common/utils.cpp
 )
+target_compile_features(example_sigma_over_time PRIVATE cxx_std_17)
+target_include_directories(example_sigma_over_time PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/include)
+set_target_properties(example_sigma_over_time PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/../build")
 
+
+# ================== SOT ==================
 add_executable(sigma_over_time
     # app
     src/apps/app_sigma_over_time/sigma_over_time.cpp
@@ -77,7 +95,14 @@ add_executable(sigma_over_time
     # common
     src/common/utils.cpp
 )
+target_compile_features(sigma_over_time PRIVATE cxx_std_17)
+target_include_directories(sigma_over_time PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/include)
+set_target_properties(sigma_over_time PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/../build")
 
+
+# ================== MEAN SIGMAS ==================
 add_executable(mean_sigmas
     # app
     src/apps/app_mean_sigmas/mean_sigmas.cpp
@@ -96,29 +121,8 @@ add_executable(mean_sigmas
     # common
     src/common/utils.cpp
 )
-
-# Cpp min version
-target_compile_features(main_testing PRIVATE cxx_std_17)
-target_compile_features(example_sigma_over_time PRIVATE cxx_std_17)
-target_compile_features(sigma_over_time PRIVATE cxx_std_17)
 target_compile_features(mean_sigmas PRIVATE cxx_std_17)
-
-# Locate header files
-target_include_directories(main_testing PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/include)
-target_include_directories(example_sigma_over_time PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/include)
-target_include_directories(sigma_over_time PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_include_directories(mean_sigmas PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/include)
-
-# Exec locations
-set_target_properties(main_testing PROPERTIES
-    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/../build")
-set_target_properties(example_sigma_over_time PROPERTIES
-    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/../build")
-set_target_properties(sigma_over_time PROPERTIES
-    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/../build")
 set_target_properties(mean_sigmas PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/../build")
