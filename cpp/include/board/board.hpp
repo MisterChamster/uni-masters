@@ -45,7 +45,4 @@ public:
     void add_win_to_board_node(int index);
     void swap_knight_with_empty(int i_knight, int i_node);
     void swap_knights(int i_knight1, int i_knight2);
-
-    // board_printers.cpp
-    void print_knight_nodes() const;
 };

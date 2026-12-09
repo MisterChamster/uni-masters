@@ -144,4 +144,10 @@ void BoardPrinter::print_node_neighbors(
     std::cout<<std::endl;
 }
 
-void BoardPrinter::print_knight_nodes(const Board& board) {}
+void BoardPrinter::print_knight_nodes(const Board& board) {
+    std::cout<<"Address\n";
+    for (int i=0; i<board.get_total_knights(); i++) {
+        BoardNode* knight = board.get_ptr_from_knight_nodes(i);
+        std::cout<<knight<<std::endl;
+    }
+}
