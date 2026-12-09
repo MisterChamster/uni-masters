@@ -31,9 +31,9 @@ void Simulator::move_all_knights(bool forget_now, float forgetting_factor, bool 
     double control_param = use_sigma ? sigma : config::NO_INFLUENCE_CONTROL_PARAM;
 
     for (int i=0; i<total_knights; i++) {
-        BoardNode& knight_node = board.get_node_from_knight_nodes(i);
+        BoardNode& knight_node = board.get_node_ref_from_knight_nodes(i);
         int knight_index = knight_node.get_index_on_board();
-        BoardNode& target_node = board.get_node_from_board_nodes(knight_index);
+        BoardNode& target_node = board.get_node_ref_from_board_nodes(knight_index);
         int target_index = board.get_random_neighbor(knight_index);
 
         if (target_node.get_is_knight()) {
@@ -58,7 +58,7 @@ void Simulator::move_all_knights(bool forget_now, float forgetting_factor, bool 
 
     if (forget_now) {
         for (int i=0; i<total_knights; i++) {
-            BoardNode& knight_node = board.get_node_from_knight_nodes(i);
+            BoardNode& knight_node = board.get_node_ref_from_knight_nodes(i);
             knight_node.forget(forgetting_factor);
         }
     }

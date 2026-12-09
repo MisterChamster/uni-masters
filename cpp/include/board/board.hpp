@@ -37,8 +37,8 @@ public:
     int get_edge_len() const;
     int get_total_nodes() const;
     int get_total_knights() const;
-    BoardNode& get_node_from_board_nodes(int index);
-    BoardNode& get_node_from_knight_nodes(int index);
+    BoardNode& get_node_ref_from_board_nodes(int index);
+    BoardNode& get_node_ref_from_knight_nodes(int index);
     bool is_board_node_knight(int index) const;
     int get_board_node_wins(int index) const;
     int get_random_neighbor(int index) const;

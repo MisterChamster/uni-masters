@@ -30,11 +30,11 @@ int Board::get_total_knights() const {
     return total_knights;
 }
 
-BoardNode& Board::get_node_from_board_nodes(int index) {
+BoardNode& Board::get_node_ref_from_board_nodes(int index) {
     return *board_nodes[index];
 }
 
-BoardNode& Board::get_node_from_knight_nodes(int index) {
+BoardNode& Board::get_node_ref_from_knight_nodes(int index) {
     return *knight_nodes[index];
 }
 
