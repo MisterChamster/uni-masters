@@ -31,25 +31,25 @@ void Simulator::move_all_knights(bool forget_now, float forgetting_factor, bool 
     double control_param = use_sigma ? sigma : config::NO_INFLUENCE_CONTROL_PARAM;
 
     for (int i=0; i<total_knights; i++) {
-        BoardNode* knight_address = board.knight_nodes_adresses[i];
-        int knight_index = knight_address->get_index_on_board();
+        BoardNode& knight_node = board.get_node_from_knight_nodes(i);
+        int knight_index = knight_node.get_index_on_board();
+        BoardNode& target_node = board.get_node_from_board_nodes(knight_index);
         int target_index = board.get_random_neighbor(knight_index);
-        BoardNode* target_address = board.board_fields[target_index];
 
-        if (target_address->get_is_knight()) {
+        if (target_node.get_is_knight()) {
             double knight_winning_prob = calc_winning_prob(
-                knight_address->get_wins(),
-                target_address->get_wins(),
+                knight_node.get_wins(),
+                target_node.get_wins(),
                 control_param);
             sigma_calc.add_winning_prob(knight_winning_prob);
             double rand_num_doble = dist(gen);
 
             bool fight_won_flag = (rand_num_doble<=knight_winning_prob);
             if (fight_won_flag) {
-                knight_address->add_fight_win();
+                knight_node.add_fight_win();
                 board.swap_knights(knight_index, target_index);
             } else {
-                target_address->add_fight_win();
+                target_node.add_fight_win();
             }
         } else {
             board.swap_knight_with_empty(knight_index, target_index);
@@ -58,7 +58,8 @@ void Simulator::move_all_knights(bool forget_now, float forgetting_factor, bool 
 
     if (forget_now) {
         for (int i=0; i<total_knights; i++) {
-            board.knight_nodes_adresses[i]->forget(forgetting_factor);
+            BoardNode& knight_node = board.get_node_from_knight_nodes(i);
+            knight_node.forget(forgetting_factor);
         }
     }
 }

@@ -22,9 +22,9 @@ void Board::initialize(int in_edge_len, float appear_prob) {
 }
 
 void Board::create_empty_board_fields(int in_total_nodes) {
-    board_fields.resize(in_total_nodes);
+    board_nodes.resize(in_total_nodes);
     for(int i=0; i<total_nodes; i++) {
-        board_fields[i] = new BoardNode(false, i);
+        board_nodes[i] = new BoardNode(false, i);
     }
 }
 
@@ -49,25 +49,25 @@ void Board::fill_board_knights(float appear_prob) {
     }
     sort(knight_indexes.begin(), knight_indexes.end());
 
-    // Set nodes to knights trough board_fields and
-    // fill knight_nodes_adresses with knight pointers
-    knight_nodes_adresses.resize(numof_knights);
+    // Set nodes to knights trough board_nodes and
+    // fill knight_nodes with knight pointers
+    knight_nodes.resize(numof_knights);
     for (int i=0; i<knight_indexes.size(); i++) {
         int knight_index = knight_indexes[i];
-        board_fields[knight_index]->set_is_knight(true);
-        board_fields[knight_index]->set_i_in_indexes(i);
-        knight_nodes_adresses[i] = board_fields[knight_index];
+        board_nodes[knight_index]->set_is_knight(true);
+        board_nodes[knight_index]->set_i_in_indexes(i);
+        knight_nodes[i] = board_nodes[knight_index];
     }
 }
 
 
 // ===================== Resetters =====================
 void Board::reset_vector_fields() {
-    for (BoardNode* ptr : board_fields)
+    for (BoardNode* ptr : board_nodes)
         delete ptr;
 
-    std::vector<BoardNode*>().swap(board_fields);
-    std::vector<BoardNode*>().swap(knight_nodes_adresses);
+    std::vector<BoardNode*>().swap(board_nodes);
+    std::vector<BoardNode*>().swap(knight_nodes);
 }
 
 void Board::reset_non_vectors() {
