@@ -38,6 +38,10 @@ BoardNode& Board::get_node_from_knight_nodes(int index) {
     return *knight_nodes[index];
 }
 
+bool Board::is_board_node_knight(int index) const {
+    return board_nodes[index]->get_is_knight();
+}
+
 int Board::get_random_neighbor(int index) const {
     int* neighbors = get_neighbors(index);
 
