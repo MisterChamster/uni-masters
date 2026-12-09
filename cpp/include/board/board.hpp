@@ -46,7 +46,6 @@ public:
     void swap_knights(int i_knight1, int i_knight2);
 
     // board_printers.cpp
-    void print_board_trianglar() const;
     void print_board_trianglar_netted() const; //don't use this function. it's ugly
     void print_board_trianglar_wins(
         std::string midspace_char = config::DEFAULT_MIDSPACE_CHAR) const;

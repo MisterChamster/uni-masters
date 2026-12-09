@@ -3,30 +3,6 @@
 #include "board.hpp"
 
 
-void Board::print_board_trianglar() const {
-    int node_val = 0;
-    for (int i=0; i<total_nodes; i+=edge_len*2) {
-        std::cout<<" ";
-        int j=i;
-        while (j<i+edge_len) {
-            if (board_nodes[j]->get_is_knight()) node_val++;
-            std::cout<<node_val<<" ";
-            node_val = 0;
-            j++;
-        }
-        std::cout<<std::endl;
-
-        if (i+1<total_nodes-edge_len) {
-            for (int k=j; k<j+edge_len; k++) {
-                if (board_nodes[k]->get_is_knight()) node_val++;
-                std::cout<<node_val<<" ";
-                node_val = 0;
-            }
-            std::cout<<std::endl;
-        }
-    }
-}
-
 void Board::print_board_trianglar_netted() const {
     int node_val = 0;
 
