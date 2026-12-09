@@ -3,7 +3,7 @@
 #include <vector>
 #include <algorithm>
 
-#include "board.h"
+#include "board.hpp"
 
 
 int* Board::get_neighbors(int index) {

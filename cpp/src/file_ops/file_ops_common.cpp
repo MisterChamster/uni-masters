@@ -2,8 +2,8 @@
 #include <filesystem>
 #include <iostream> //tests
 
-#include "file_ops.h"
-#include "utils.h"
+#include "file_ops.hpp"
+#include "utils.hpp"
 
 
 std::string add_file_ext(

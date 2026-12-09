@@ -2,8 +2,8 @@
 #include <random>
 #include <fstream>
 
-#include "simulator.h"
-#include "board.h"
+#include "simulator.hpp"
+#include "board.hpp"
 #include "config.hpp"
 
 

@@ -2,7 +2,7 @@
 
 #include <filesystem>
 
-#include "board_node.h"
+#include "board_node.hpp"
 #include "config.hpp"
 
 

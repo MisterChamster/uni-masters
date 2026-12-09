@@ -1,8 +1,8 @@
 #include <iostream>
 #include <filesystem>
 
-#include "simulator.h"
-#include "file_ops.h"
+#include "simulator.hpp"
+#include "file_ops.hpp"
 
 
 int main(int argc, char* argv[]) {

@@ -1,9 +1,9 @@
 #include <iostream>
 #include <filesystem>
 
-#include "board.h"
-#include "simulator.h"
-#include "file_ops.h"
+#include "board.hpp"
+#include "simulator.hpp"
+#include "file_ops.hpp"
 
 
 int main(int argc, char* argv[]) {

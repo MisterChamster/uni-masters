@@ -2,8 +2,8 @@
 
 #include <vector>
 
-#include "board.h"
-#include "sigma_calc.h"
+#include "board.hpp"
+#include "sigma_calc.hpp"
 #include "config.hpp"
 
 

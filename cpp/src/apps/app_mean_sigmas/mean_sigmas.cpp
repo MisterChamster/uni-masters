@@ -1,8 +1,8 @@
 #include <iostream>
 #include <filesystem>
 
-#include "sig_meaner.h"
-#include "file_ops.h"
+#include "sig_meaner.hpp"
+#include "file_ops.hpp"
 #include "config.hpp"
 
 

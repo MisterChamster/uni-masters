@@ -1,6 +1,6 @@
 #include <iostream>
 
-#include "board.h"
+#include "board.hpp"
 
 
 void Board::print_board_sqared() {

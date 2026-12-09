@@ -1,6 +1,6 @@
 #include <iostream>
 
-#include "sigma_calc.h"
+#include "sigma_calc.hpp"
 
 SigmaCalculator::SigmaCalculator() {
     SigmaCalculator::reset_vals();

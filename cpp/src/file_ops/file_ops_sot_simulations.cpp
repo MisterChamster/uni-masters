@@ -5,8 +5,8 @@
 #include <iomanip>
 #include <string>
 
-#include "file_ops.h"
-#include "utils.h"
+#include "file_ops.hpp"
+#include "utils.hpp"
 #include "config.hpp"
 
 

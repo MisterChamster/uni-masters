@@ -1,6 +1,6 @@
 #include <iostream>
 
-#include "board_node.h"
+#include "board_node.hpp"
 
 
 BoardNode::BoardNode() {

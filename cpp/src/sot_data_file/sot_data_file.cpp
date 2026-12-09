@@ -2,8 +2,8 @@
 #include <filesystem>
 #include <iostream> //testing only
 
-#include "sot_data_file.h"
-#include "file_ops.h"
+#include "sot_data_file.hpp"
+#include "file_ops.hpp"
 
 
 SOTDataFile::SOTDataFile(std::filesystem::path in_filepath) {
