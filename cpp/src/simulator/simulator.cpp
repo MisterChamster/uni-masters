@@ -31,15 +31,15 @@ void Simulator::move_all_knights(bool forget_now, float forgetting_factor, bool 
     double control_param = use_sigma ? sigma : config::NO_INFLUENCE_CONTROL_PARAM;
 
     for (int i=0; i<total_knights; i++) {
-        BoardNode* knight_address = board.knight_nodes_adresses[i];
-        int knight_index = knight_address->get_index_on_board();
+        BoardNode* knight_ptr = board.knight_nodes_adresses[i];
+        int knight_index = knight_ptr->get_index_on_board();
         int target_index = board.get_random_neighbor(knight_index);
-        BoardNode* target_address = board.board_fields[target_index];
+        BoardNode* target_ptr = board.board_fields[target_index];
 
-        if (target_address->get_is_knight()) {
+        if (target_ptr->get_is_knight()) {
             double knight_winning_prob = calc_winning_prob(
-                knight_address->get_wins(),
-                target_address->get_wins(),
+                knight_ptr->get_wins(),
+                target_ptr->get_wins(),
                 control_param);
             sigma_calc.add_winning_prob(knight_winning_prob);
             double rand_num_doble = dist(gen);
