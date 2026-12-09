@@ -2,6 +2,7 @@
 #include <filesystem>
 
 #include "board.hpp"
+#include "board_printer.hpp"
 #include "simulator.hpp"
 #include "file_ops.hpp"
 
@@ -32,20 +33,18 @@ int main(int argc, char* argv[]) {
         board_edge_len,
         knight_probability);
     Board& board_ref = simulator.get_board_ref();
-    // board_ref.print_board_sqared();
-    // std::cout<<std::endl;
-// board_ref.print_board_trianglar();
-    board_ref.print_board_trianglar_wins();
-    // board_ref.print_board_trianglar_wins();
-    // std::cout<<std::endl;
-    // board_ref.print_board_trianglar_wins();
     std::cout<<std::endl;
     std::cout<<std::endl;
+    std::cout<<std::endl;
+    std::cout<<std::endl;
+    BoardPrinter::print_knight_nodes(board_ref);
+    std::cout<<std::endl;
+    std::cout<<"FDBFJKFBDVHASBCHA"<<std::endl;
     std::cout<<std::endl;
 
     // simulator.move_all_knights_n(turns_count, forget_after_N_turns, forgetting_factor);
 
-    // board_ref.print_board_trianglar_wins(".");
+    // BoardPrinter::print_board_trianglar_wins(board_ref, ".");
     std::cout<<std::endl;
     return 0;
 }

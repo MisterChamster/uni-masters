@@ -26,7 +26,6 @@ add_executable(main_testing
 
     # board
     ${BOARD_DIR}/board.cpp
-    ${BOARD_DIR}/board_printers.cpp
     ${BOARD_DIR}/board_printer.cpp
     ${BOARD_DIR}/board_construct_reset.cpp
     ${BOARD_DIR}/board_node.cpp
@@ -62,7 +61,7 @@ add_executable(example_sigma_over_time
 
     # board
     ${BOARD_DIR}/board.cpp
-    # ${BOARD_DIR}/board_printers.cpp
+    # ${BOARD_DIR}/board_printer.cpp
     ${BOARD_DIR}/board_construct_reset.cpp
     ${BOARD_DIR}/board_node.cpp
 
@@ -94,7 +93,7 @@ add_executable(sigma_over_time
 
     # board
     ${BOARD_DIR}/board.cpp
-    # ${BOARD_DIR}/board_printers.cpp
+    # ${BOARD_DIR}/board_printer.cpp
     ${BOARD_DIR}/board_construct_reset.cpp
     ${BOARD_DIR}/board_node.cpp
 
