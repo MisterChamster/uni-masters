@@ -35,9 +35,7 @@ add_executable(main_testing
     ${SIMULATOR_DIR}/simulator_construct_reset.cpp
     ${SIMULATOR_DIR}/simulator_simulations.cpp
     ${SIMULATOR_DIR}/sigma_calc.cpp
-
-    # file operations
-    ${FILEOPS_DIR}/file_ops_sot_simulations.cpp
+    ${SIMULATOR_DIR}/file_ops_sot_simulations.cpp
 
     # common
     ${COMMONS_DIR}/utils.cpp
@@ -71,9 +69,7 @@ add_executable(example_sigma_over_time
     ${SIMULATOR_DIR}/simulator_construct_reset.cpp
     ${SIMULATOR_DIR}/simulator_simulations.cpp
     ${SIMULATOR_DIR}/sigma_calc.cpp
-
-    # file operations
-    ${FILEOPS_DIR}/file_ops_sot_simulations.cpp
+    ${SIMULATOR_DIR}/file_ops_sot_simulations.cpp
 
     # common
     ${COMMONS_DIR}/utils.cpp
@@ -104,9 +100,7 @@ add_executable(sigma_over_time
     ${SIMULATOR_DIR}/simulator_construct_reset.cpp
     ${SIMULATOR_DIR}/simulator_simulations.cpp
     ${SIMULATOR_DIR}/sigma_calc.cpp
-
-    # file operations
-    ${FILEOPS_DIR}/file_ops_sot_simulations.cpp
+    ${SIMULATOR_DIR}/file_ops_sot_simulations.cpp
 
     # common
     ${COMMONS_DIR}/utils.cpp
@@ -126,15 +120,15 @@ add_executable(mean_sigmas
     # app
     ${APPS_DIR}/app_mean_sigmas/mean_sigmas.cpp
 
-    # file operations
-    ${FILEOPS_DIR}/file_ops_sot_simulations.cpp
-    ${FILEOPS_DIR}/file_ops_mean_sigmas.cpp
+    # simulator
+    ${SIMULATOR_DIR}/file_ops_sot_simulations.cpp
 
     # sot data file
     ${SOTDATAFILE_DIR}/sot_data_file.cpp
 
     # sig meaner
     ${SIGMEANER_DIR}/sig_meaner.cpp
+    ${SIGMEANER_DIR}/file_ops_mean_sigmas.cpp
 
     # common
     ${COMMONS_DIR}/utils.cpp
