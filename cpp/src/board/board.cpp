@@ -6,7 +6,7 @@
 #include "board.hpp"
 
 
-int* Board::get_neighbors(int index) {
+int* Board::get_neighbors(int index) const {
     static int neighbors[neighbors_count];
 
     neighbors[0] = (index - edge_len + total_nodes)%total_nodes;
@@ -18,19 +18,19 @@ int* Board::get_neighbors(int index) {
     return neighbors;
 }
 
-int Board::get_edge_len() {
+int Board::get_edge_len() const {
     return edge_len;
 }
 
-int Board::get_total_nodes() {
+int Board::get_total_nodes() const {
     return total_nodes;
 }
 
-int Board::get_total_knights() {
+int Board::get_total_knights() const {
     return total_knights;
 }
 
-int Board::get_random_neighbor(int index) {
+int Board::get_random_neighbor(int index) const {
     int* neighbors = get_neighbors(index);
 
     std::random_device dev;

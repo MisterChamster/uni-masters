@@ -3,7 +3,7 @@
 #include "board.hpp"
 
 
-void Board::print_board_sqared() {
+void Board::print_board_sqared() const {
     for (int i=0; i<total_nodes; i+=edge_len) {
         if ((i+1)%edge_len == 0) std::cout<<std::endl;
 
@@ -16,7 +16,7 @@ void Board::print_board_sqared() {
     }
 }
 
-void Board::print_board_trianglar() {
+void Board::print_board_trianglar() const {
     int node_val = 0;
     for (int i=0; i<total_nodes; i+=edge_len*2) {
         std::cout<<" ";
@@ -40,7 +40,7 @@ void Board::print_board_trianglar() {
     }
 }
 
-void Board::print_board_trianglar_netted() {
+void Board::print_board_trianglar_netted() const {
     int node_val = 0;
 
     for (int i=0; i<total_nodes; i+=edge_len*2) {
@@ -85,7 +85,7 @@ void Board::print_board_trianglar_netted() {
     }
 }
 
-void Board::print_board_trianglar_wins(std::string midspace_char) {
+void Board::print_board_trianglar_wins(std::string midspace_char) const {
     std::string num_to_print;
 
     for (int i=0; i<total_nodes; i+=edge_len*2) {
@@ -114,7 +114,7 @@ void Board::print_board_trianglar_wins(std::string midspace_char) {
     }
 }
 
-void Board::print_neighbors(int index) {
+void Board::print_neighbors(int index) const {
     int* neighbors = get_neighbors(index);
     for (int i=0; i<neighbors_count; i++) {
         std::cout<<neighbors[i]<<" ";
@@ -122,7 +122,7 @@ void Board::print_neighbors(int index) {
     std::cout<<std::endl;
 }
 
-void Board::print_knight_nodes() {
+void Board::print_knight_nodes() const {
     std::cout<<"Address\n";
     for (BoardNode* curr_node_address:knight_nodes_adresses) {
         std::cout<<curr_node_address<<std::endl;
