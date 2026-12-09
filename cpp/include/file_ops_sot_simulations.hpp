@@ -7,7 +7,6 @@
 #include <vector>
 
 
-// simulator_simulations.cpp
 std::filesystem::path get_dirpath_output_sot(
     const std::filesystem::path& project_path,
     bool is_example);

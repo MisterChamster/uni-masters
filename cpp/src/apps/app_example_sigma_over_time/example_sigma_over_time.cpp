@@ -2,7 +2,7 @@
 #include <filesystem>
 
 #include "simulator.hpp"
-#include "file_ops.hpp"
+#include "file_ops_sot_simulations.hpp"
 #include "file_ops_common.hpp"
 
 
