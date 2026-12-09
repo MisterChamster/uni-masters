@@ -9,7 +9,7 @@ void Board::print_board_sqared() const {
 
         for (int j=i; j<i+edge_len; j++) {
             int node_val = 0;
-            if (board_fields[j]->get_is_knight()) node_val++;
+            if (board_nodes[j]->get_is_knight()) node_val++;
             std::cout<<node_val<<" ";
         }
         std::cout<<std::endl;
@@ -22,7 +22,7 @@ void Board::print_board_trianglar() const {
         std::cout<<" ";
         int j=i;
         while (j<i+edge_len) {
-            if (board_fields[j]->get_is_knight()) node_val++;
+            if (board_nodes[j]->get_is_knight()) node_val++;
             std::cout<<node_val<<" ";
             node_val = 0;
             j++;
@@ -31,7 +31,7 @@ void Board::print_board_trianglar() const {
 
         if (i+1<total_nodes-edge_len) {
             for (int k=j; k<j+edge_len; k++) {
-                if (board_fields[k]->get_is_knight()) node_val++;
+                if (board_nodes[k]->get_is_knight()) node_val++;
                 std::cout<<node_val<<" ";
                 node_val = 0;
             }
@@ -44,13 +44,13 @@ void Board::print_board_trianglar_netted() const {
     int node_val = 0;
 
     for (int i=0; i<total_nodes; i+=edge_len*2) {
-        if (board_fields[i]->get_is_knight()) node_val++;
+        if (board_nodes[i]->get_is_knight()) node_val++;
         std::cout<<"  "<<node_val;
         node_val = 0;
 
         int j=i;
         while (j+1<i+edge_len) {
-            if (board_fields[j]->get_is_knight()) node_val++;
+            if (board_nodes[j]->get_is_knight()) node_val++;
             std::cout<<" - "<<node_val;
             node_val = 0;
             j++;
@@ -62,12 +62,12 @@ void Board::print_board_trianglar_netted() const {
             somestring += "  /";
             std::cout<<std::endl<<somestring<<std::endl;
 
-            if (board_fields[j]->get_is_knight()) node_val++;
+            if (board_nodes[j]->get_is_knight()) node_val++;
             std::cout<<node_val;
             node_val = 0;
 
             for (int k=j+1; k<j+edge_len; k++) {
-                if (board_fields[k]->get_is_knight()) node_val++;
+                if (board_nodes[k]->get_is_knight()) node_val++;
                 std::cout<<" - "<<node_val;
                 node_val = 0;
             }
@@ -89,22 +89,22 @@ void Board::print_board_trianglar_wins(std::string midspace_char) const {
     std::string num_to_print;
 
     for (int i=0; i<total_nodes; i+=edge_len*2) {
-        num_to_print = board_fields[i]->get_wins_to_print(midspace_char);
+        num_to_print = board_nodes[i]->get_wins_to_print(midspace_char);
         std::cout<<"  "<<num_to_print;
 
         int j=i;
         while (j+1<i+edge_len) {
-            num_to_print = board_fields[j]->get_wins_to_print(midspace_char);
+            num_to_print = board_nodes[j]->get_wins_to_print(midspace_char);
             std::cout<<" "<<num_to_print;
             j++;
         }
 
         if (i+1<total_nodes-edge_len) {
-            num_to_print = board_fields[j]->get_wins_to_print(midspace_char);
+            num_to_print = board_nodes[j]->get_wins_to_print(midspace_char);
             std::cout<<std::endl<<std::endl<<num_to_print;
 
             for (int k=j+1; k<j+edge_len; k++) {
-                num_to_print = board_fields[k]->get_wins_to_print(midspace_char);
+                num_to_print = board_nodes[k]->get_wins_to_print(midspace_char);
                 std::cout<<" "<<num_to_print;
             }
 
@@ -124,7 +124,7 @@ void Board::print_neighbors(int index) const {
 
 void Board::print_knight_nodes() const {
     std::cout<<"Address\n";
-    for (BoardNode* curr_node_address:knight_nodes_adresses) {
+    for (BoardNode* curr_node_address:knight_nodes) {
         std::cout<<curr_node_address<<std::endl;
     }
 }

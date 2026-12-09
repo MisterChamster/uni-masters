@@ -31,7 +31,7 @@ int Board::get_total_knights() const {
 }
 
 BoardNode& Board::get_node_from_board_fields(int index) {
-    return *board_fields[index];
+    return *board_nodes[index];
 }
 
 int Board::get_random_neighbor(int index) const {
@@ -50,12 +50,12 @@ void Board::add_win_to_node(int node_index) {
 }
 
 void Board::swap_knight_with_empty(int i_knight, int i_node) {
-    board_fields[i_knight]->set_index_on_board(i_node);
-    std::swap(board_fields[i_knight], board_fields[i_node]);
+    board_nodes[i_knight]->set_index_on_board(i_node);
+    std::swap(board_nodes[i_knight], board_nodes[i_node]);
 }
 
 void Board::swap_knights(int i_knight1, int i_knight2) {
-    board_fields[i_knight1]->set_index_on_board(i_knight2);
-    board_fields[i_knight2]->set_index_on_board(i_knight1);
-    std::swap(board_fields[i_knight1], board_fields[i_knight2]);
+    board_nodes[i_knight1]->set_index_on_board(i_knight2);
+    board_nodes[i_knight2]->set_index_on_board(i_knight1);
+    std::swap(board_nodes[i_knight1], board_nodes[i_knight2]);
 }

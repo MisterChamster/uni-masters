@@ -25,8 +25,8 @@ private:
 
 public:
     // Fields
-    std::vector<BoardNode*> board_fields;
-    std::vector<BoardNode*> knight_nodes_adresses;
+    std::vector<BoardNode*> board_nodes;
+    std::vector<BoardNode*> knight_nodes;
 
     // board_construct_reset.cpp
     Board();
