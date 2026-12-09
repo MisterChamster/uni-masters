@@ -37,11 +37,11 @@ add_executable(main_testing
     ${SIMULATOR_DIR}/sigma_calc.cpp
 
     # file operations
-    ${FILEOPS_DIR}/file_ops_common.cpp
     ${FILEOPS_DIR}/file_ops_sot_simulations.cpp
 
     # common
     ${COMMONS_DIR}/utils.cpp
+    ${COMMONS_DIR}/file_ops_common.cpp
 )
 # Cpp min version
 target_compile_features(main_testing PRIVATE cxx_std_17)
@@ -73,11 +73,11 @@ add_executable(example_sigma_over_time
     ${SIMULATOR_DIR}/sigma_calc.cpp
 
     # file operations
-    ${FILEOPS_DIR}/file_ops_common.cpp
     ${FILEOPS_DIR}/file_ops_sot_simulations.cpp
 
     # common
     ${COMMONS_DIR}/utils.cpp
+    ${COMMONS_DIR}/file_ops_common.cpp
 )
 target_compile_features(example_sigma_over_time PRIVATE cxx_std_17)
 target_include_directories(example_sigma_over_time PRIVATE
@@ -106,11 +106,11 @@ add_executable(sigma_over_time
     ${SIMULATOR_DIR}/sigma_calc.cpp
 
     # file operations
-    ${FILEOPS_DIR}/file_ops_common.cpp
     ${FILEOPS_DIR}/file_ops_sot_simulations.cpp
 
     # common
     ${COMMONS_DIR}/utils.cpp
+    ${COMMONS_DIR}/file_ops_common.cpp
 )
 target_compile_features(sigma_over_time PRIVATE cxx_std_17)
 target_include_directories(sigma_over_time PRIVATE
@@ -127,7 +127,6 @@ add_executable(mean_sigmas
     ${APPS_DIR}/app_mean_sigmas/mean_sigmas.cpp
 
     # file operations
-    ${FILEOPS_DIR}/file_ops_common.cpp
     ${FILEOPS_DIR}/file_ops_sot_simulations.cpp
     ${FILEOPS_DIR}/file_ops_mean_sigmas.cpp
 
@@ -139,6 +138,7 @@ add_executable(mean_sigmas
 
     # common
     ${COMMONS_DIR}/utils.cpp
+    ${COMMONS_DIR}/file_ops_common.cpp
 )
 target_compile_features(mean_sigmas PRIVATE cxx_std_17)
 target_include_directories(mean_sigmas PRIVATE
