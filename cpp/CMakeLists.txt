@@ -47,6 +47,7 @@ target_compile_features(main_testing PRIVATE cxx_std_17)
 target_include_directories(main_testing PRIVATE
     ${INCLUDE_DIR}
     ${INCLUDE_DIR}/board
+    ${INCLUDE_DIR}/simulations
     ${INCLUDE_DIR}/common)
 # Exec locations
 set_target_properties(main_testing PROPERTIES
@@ -79,6 +80,7 @@ target_compile_features(example_sigma_over_time PRIVATE cxx_std_17)
 target_include_directories(example_sigma_over_time PRIVATE
     ${INCLUDE_DIR}
     ${INCLUDE_DIR}/board
+    ${INCLUDE_DIR}/simulations
     ${INCLUDE_DIR}/common)
 set_target_properties(example_sigma_over_time PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${BUILD_DIR})
@@ -110,6 +112,7 @@ target_compile_features(sigma_over_time PRIVATE cxx_std_17)
 target_include_directories(sigma_over_time PRIVATE
     ${INCLUDE_DIR}
     ${INCLUDE_DIR}/board
+    ${INCLUDE_DIR}/simulations
     ${INCLUDE_DIR}/common)
 set_target_properties(sigma_over_time PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${BUILD_DIR})
@@ -139,6 +142,7 @@ target_include_directories(mean_sigmas PRIVATE
     ${INCLUDE_DIR}
     ${INCLUDE_DIR}/board
     ${INCLUDE_DIR}/common
+    ${INCLUDE_DIR}/simulations
     ${INCLUDE_DIR}/mean_sigmas)
 set_target_properties(mean_sigmas PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${BUILD_DIR})
