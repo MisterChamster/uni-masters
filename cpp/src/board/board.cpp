@@ -53,8 +53,7 @@ int Board::get_random_neighbor(int index) const {
 }
 
 void Board::add_win_to_node(int node_index) {
-    BoardNode& node = get_node_from_board_nodes(node_index);
-    node.add_fight_win();
+    board_nodes[node_index]->add_fight_win();
 }
 
 void Board::swap_knight_with_empty(int i_knight, int i_node) {
