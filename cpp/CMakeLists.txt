@@ -35,20 +35,20 @@ add_executable(main_testing
     ${SIMULATOR_DIR}/simulator_construct_reset.cpp
     ${SIMULATOR_DIR}/simulator_simulations.cpp
     ${SIMULATOR_DIR}/sigma_calc.cpp
-
-    # file operations
-    ${FILEOPS_DIR}/file_ops_common.cpp
-    ${FILEOPS_DIR}/file_ops_sot_simulations.cpp
+    ${SIMULATOR_DIR}/file_ops_sot_simulations.cpp
 
     # common
     ${COMMONS_DIR}/utils.cpp
+    ${COMMONS_DIR}/file_ops_common.cpp
 )
 # Cpp min version
 target_compile_features(main_testing PRIVATE cxx_std_17)
 # Locate header files
 target_include_directories(main_testing PRIVATE
     ${INCLUDE_DIR}
-    ${INCLUDE_DIR}/board)
+    ${INCLUDE_DIR}/board
+    ${INCLUDE_DIR}/simulations
+    ${INCLUDE_DIR}/common)
 # Exec locations
 set_target_properties(main_testing PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${BUILD_DIR})
@@ -70,18 +70,18 @@ add_executable(example_sigma_over_time
     ${SIMULATOR_DIR}/simulator_construct_reset.cpp
     ${SIMULATOR_DIR}/simulator_simulations.cpp
     ${SIMULATOR_DIR}/sigma_calc.cpp
-
-    # file operations
-    ${FILEOPS_DIR}/file_ops_common.cpp
-    ${FILEOPS_DIR}/file_ops_sot_simulations.cpp
+    ${SIMULATOR_DIR}/file_ops_sot_simulations.cpp
 
     # common
     ${COMMONS_DIR}/utils.cpp
+    ${COMMONS_DIR}/file_ops_common.cpp
 )
 target_compile_features(example_sigma_over_time PRIVATE cxx_std_17)
 target_include_directories(example_sigma_over_time PRIVATE
     ${INCLUDE_DIR}
-    ${INCLUDE_DIR}/board)
+    ${INCLUDE_DIR}/board
+    ${INCLUDE_DIR}/simulations
+    ${INCLUDE_DIR}/common)
 set_target_properties(example_sigma_over_time PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${BUILD_DIR})
 
@@ -102,18 +102,18 @@ add_executable(sigma_over_time
     ${SIMULATOR_DIR}/simulator_construct_reset.cpp
     ${SIMULATOR_DIR}/simulator_simulations.cpp
     ${SIMULATOR_DIR}/sigma_calc.cpp
-
-    # file operations
-    ${FILEOPS_DIR}/file_ops_common.cpp
-    ${FILEOPS_DIR}/file_ops_sot_simulations.cpp
+    ${SIMULATOR_DIR}/file_ops_sot_simulations.cpp
 
     # common
     ${COMMONS_DIR}/utils.cpp
+    ${COMMONS_DIR}/file_ops_common.cpp
 )
 target_compile_features(sigma_over_time PRIVATE cxx_std_17)
 target_include_directories(sigma_over_time PRIVATE
     ${INCLUDE_DIR}
-    ${INCLUDE_DIR}/board)
+    ${INCLUDE_DIR}/board
+    ${INCLUDE_DIR}/simulations
+    ${INCLUDE_DIR}/common)
 set_target_properties(sigma_over_time PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${BUILD_DIR})
 
@@ -123,23 +123,26 @@ add_executable(mean_sigmas
     # app
     ${APPS_DIR}/app_mean_sigmas/mean_sigmas.cpp
 
-    # file operations
-    ${FILEOPS_DIR}/file_ops_common.cpp
-    ${FILEOPS_DIR}/file_ops_sot_simulations.cpp
-    ${FILEOPS_DIR}/file_ops_mean_sigmas.cpp
+    # simulator
+    ${SIMULATOR_DIR}/file_ops_sot_simulations.cpp
 
     # sot data file
     ${SOTDATAFILE_DIR}/sot_data_file.cpp
 
     # sig meaner
     ${SIGMEANER_DIR}/sig_meaner.cpp
+    ${SIGMEANER_DIR}/file_ops_mean_sigmas.cpp
 
     # common
     ${COMMONS_DIR}/utils.cpp
+    ${COMMONS_DIR}/file_ops_common.cpp
 )
 target_compile_features(mean_sigmas PRIVATE cxx_std_17)
 target_include_directories(mean_sigmas PRIVATE
     ${INCLUDE_DIR}
-    ${INCLUDE_DIR}/board)
+    ${INCLUDE_DIR}/board
+    ${INCLUDE_DIR}/common
+    ${INCLUDE_DIR}/simulations
+    ${INCLUDE_DIR}/mean_sigmas)
 set_target_properties(mean_sigmas PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${BUILD_DIR})

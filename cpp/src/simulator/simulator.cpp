@@ -33,8 +33,8 @@ void Simulator::move_all_knights(bool forget_now, float forgetting_factor, bool 
     for (int i=0; i<total_knights; i++) {
         BoardNode& knight_node = board.get_ref_from_knight_nodes(i);
         int knight_index = knight_node.get_index_on_board();
-        BoardNode& target_node = board.get_ref_from_board_nodes(knight_index);
         int target_index = board.get_random_neighbor(knight_index);
+        BoardNode& target_node = board.get_ref_from_board_nodes(target_index);
 
         if (target_node.get_is_knight()) {
             double knight_winning_prob = calc_winning_prob(
@@ -57,10 +57,7 @@ void Simulator::move_all_knights(bool forget_now, float forgetting_factor, bool 
     }
 
     if (forget_now) {
-        for (int i=0; i<total_knights; i++) {
-            BoardNode& knight_node = board.get_ref_from_knight_nodes(i);
-            knight_node.forget(forgetting_factor);
-        }
+        board.make_all_knights_forget(forgetting_factor);
     }
 }
 

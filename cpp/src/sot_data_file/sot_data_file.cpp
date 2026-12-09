@@ -3,7 +3,7 @@
 #include <iostream> //testing only
 
 #include "sot_data_file.hpp"
-#include "file_ops.hpp"
+#include "file_ops_mean_sigmas.hpp"
 
 
 SOTDataFile::SOTDataFile(std::filesystem::path in_filepath) {
