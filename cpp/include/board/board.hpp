@@ -40,6 +40,7 @@ public:
     int get_total_nodes() const;
     int get_total_knights() const;
     BoardNode& get_node_from_board_nodes(int index);
+    BoardNode& get_node_from_knight_nodes(int index);
     int get_random_neighbor(int index) const;
     void add_win_to_node(int node_index);
     void swap_knight_with_empty(int i_knight, int i_node);
