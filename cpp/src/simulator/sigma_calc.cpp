@@ -18,7 +18,7 @@ void SigmaCalculator::add_winning_prob(double winning_prob) {
     fight_count++;
 }
 
-double SigmaCalculator::get_sigma_and_reset() {
+double SigmaCalculator::get_sigma() {
     if (fight_count == 0) {
         SigmaCalculator::reset_vals();
         return 0;
@@ -29,6 +29,11 @@ double SigmaCalculator::get_sigma_and_reset() {
 
     double sigma_2pow = winning_probs_2pow_sum - (winning_probs_sum*winning_probs_sum);
     double sigma_val = std::sqrt(sigma_2pow);
+    return sigma_val;
+}
+
+double SigmaCalculator::get_sigma_and_reset() {
+    double sigma_val = get_sigma();
 
     SigmaCalculator::reset_vals();
     return sigma_val;
