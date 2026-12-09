@@ -1,18 +1,18 @@
 #pragma once
 
-#include "board.h"
+#include "board.hpp"
 #include "config.hpp"
 
 
 class BoardPrinter{
-    void print_board_sqared(const Board& board);
-    void print_board_trianglar(const Board& board);
-    void print_board_trianglar_netted(const Board& board); //don't use this function. it's ugly
-    void print_board_trianglar_wins(
+    static void print_board_sqared(const Board& board);
+    static void print_board_trianglar(const Board& board);
+    static void print_board_trianglar_netted(const Board& board); //don't use this function. it's ugly
+    static void print_board_trianglar_wins(
         const Board& board,
         std::string midspace_char = config::DEFAULT_MIDSPACE_CHAR);
-    void print_neighbors(
+    static void print_neighbors(
         const Board& board,
         int n);
-    void print_knight_nodes(const Board& board);
+    static void print_knight_nodes(const Board& board);
 };
