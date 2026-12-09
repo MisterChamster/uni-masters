@@ -38,11 +38,11 @@ BoardNode& Board::get_ref_from_knight_nodes(int index) {
     return *knight_nodes[index];
 }
 
-BoardNode* Board::get_ptr_from_board_nodes(int index){
+BoardNode* Board::get_ptr_from_board_nodes(int index) const {
     return board_nodes[index];
 }
 
-BoardNode* Board::get_ptr_from_knight_nodes(int index) {
+BoardNode* Board::get_ptr_from_knight_nodes(int index) const {
     return knight_nodes[index];
 }
 

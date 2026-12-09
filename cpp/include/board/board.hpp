@@ -39,8 +39,8 @@ public:
     int get_total_knights() const;
     BoardNode& get_ref_from_board_nodes(int index);
     BoardNode& get_ref_from_knight_nodes(int index);
-    BoardNode* get_ptr_from_board_nodes(int index);
-    BoardNode* get_ptr_from_knight_nodes(int index);
+    BoardNode* get_ptr_from_board_nodes(int index) const;
+    BoardNode* get_ptr_from_knight_nodes(int index) const;
     bool is_board_node_knight(int index) const;
     int get_random_neighbor(int index) const;
     void add_win_to_board_node(int index);
