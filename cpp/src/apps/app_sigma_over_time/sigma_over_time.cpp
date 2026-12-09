@@ -4,6 +4,7 @@
 
 #include "simulator.hpp"
 #include "file_ops.hpp"
+#include "file_ops_common.hpp"
 
 
 int main(int argc, char* argv[]) {

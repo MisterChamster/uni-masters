@@ -5,6 +5,7 @@
 
 #include "sig_meaner.hpp"
 #include "file_ops.hpp"
+#include "file_ops_common.hpp"
 #include "sot_data_file.hpp"
 
 
