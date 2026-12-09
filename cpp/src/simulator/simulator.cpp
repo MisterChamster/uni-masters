@@ -46,10 +46,10 @@ void Simulator::move_all_knights(bool forget_now, float forgetting_factor, bool 
 
             bool fight_won_flag = (rand_num_doble<=knight_winning_prob);
             if (fight_won_flag) {
-                knight_address->add_fight_win();
+                board.add_win_to_node(knight_index);
                 board.swap_knights(knight_index, target_index);
             } else {
-                target_address->add_fight_win();
+                board.add_win_to_node(target_index);
             }
         } else {
             board.swap_knight_with_empty(knight_index, target_index);

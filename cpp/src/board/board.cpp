@@ -30,6 +30,10 @@ int Board::get_total_knights() const {
     return total_knights;
 }
 
+BoardNode& Board::get_node(int index) {
+    return *board_fields[index];
+}
+
 int Board::get_random_neighbor(int index) const {
     int* neighbors = get_neighbors(index);
 
@@ -38,6 +42,11 @@ int Board::get_random_neighbor(int index) const {
     std::uniform_int_distribution<std::mt19937::result_type> dist6(0, 5);
     int neighbor_index = dist6(rng);
     return neighbors[neighbor_index];
+}
+
+void Board::add_win_to_node(int node_index) {
+    BoardNode& node = get_node(node_index);
+    node.add_fight_win();
 }
 
 void Board::swap_knight_with_empty(int i_knight, int i_node) {
