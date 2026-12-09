@@ -57,10 +57,7 @@ void Simulator::move_all_knights(bool forget_now, float forgetting_factor, bool 
     }
 
     if (forget_now) {
-        for (int i=0; i<total_knights; i++) {
-            BoardNode& knight_node = board.get_ref_from_knight_nodes(i);
-            knight_node.forget(forgetting_factor);
-        }
+        board.make_all_knights_forget(forgetting_factor);
     }
 }
 

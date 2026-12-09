@@ -64,6 +64,12 @@ void Board::add_win_to_board_node(int index) {
     board_nodes[index]->add_fight_win();
 }
 
+void Board::make_all_knights_forget(float forgetting_factor) {
+    for (BoardNode* curr_node: knight_nodes) {
+        curr_node->forget(forgetting_factor);
+    }
+}
+
 void Board::swap_knight_with_empty(int i_knight, int i_node) {
     board_nodes[i_knight]->set_index_on_board(i_node);
     std::swap(board_nodes[i_knight], board_nodes[i_node]);

@@ -43,6 +43,7 @@ public:
     int get_random_neighbor(int index) const;
 
     void add_win_to_board_node(int index);
+    void make_all_knights_forget(float forgetting_factor);
     void swap_knight_with_empty(int i_knight, int i_node);
     void swap_knights(int i_knight1, int i_knight2);
 };
