@@ -30,7 +30,7 @@ int Board::get_total_knights() const {
     return total_knights;
 }
 
-BoardNode& Board::get_node_from_board_fields(int index) {
+BoardNode& Board::get_node_from_board_nodes(int index) {
     return *board_nodes[index];
 }
 
@@ -45,7 +45,7 @@ int Board::get_random_neighbor(int index) const {
 }
 
 void Board::add_win_to_node(int node_index) {
-    BoardNode& node = get_node_from_board_fields(node_index);
+    BoardNode& node = get_node_from_board_nodes(node_index);
     node.add_fight_win();
 }
 
