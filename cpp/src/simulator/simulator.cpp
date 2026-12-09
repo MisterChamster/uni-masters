@@ -11,6 +11,10 @@ Board* Simulator::get_board_ptr() {
     return &board;
 }
 
+Board& Simulator::get_board_ref() {
+    return board;
+}
+
 void Simulator::update_sigma() {
     sigma = sigma_calc.get_sigma_and_reset();
 }

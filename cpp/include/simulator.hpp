@@ -29,6 +29,7 @@ public:
 
     // simulator.cpp
     Board* get_board_ptr();
+    Board& get_board_ref();
 
     void move_all_knights_n(
         int turns_count,
