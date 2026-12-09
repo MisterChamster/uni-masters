@@ -2,6 +2,7 @@
 
 #include <string_view>
 
+
 namespace config {
     inline const int NODE_NEIGHBORS_COUNT = 6;
     inline const int NO_INFLUENCE_CONTROL_PARAM = 1;

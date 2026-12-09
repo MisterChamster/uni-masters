@@ -15,8 +15,13 @@ private:
     SigmaCalculator sigma_calc;
 
     // simulator.cpp
-    void move_all_knights(bool forget_now, float forgetting_factor, bool use_sigma);
-    double calc_winning_prob(int wins_k1, int wins_k2, float control_param=config::NO_INFLUENCE_CONTROL_PARAM);
+    void move_all_knights(
+        float forgetting_factor,
+        bool use_sigma);
+    double calc_winning_prob(
+        int wins_k1,
+        int wins_k2,
+        float control_param=config::NO_INFLUENCE_CONTROL_PARAM);
     void update_sigma();
 
 public:

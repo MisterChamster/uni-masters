@@ -23,7 +23,7 @@ double Simulator::calc_winning_prob(int wins_k1, int wins_k2, float control_para
     return 1/(1+exp(control_param*(wins_k2-wins_k1)));
 }
 
-void Simulator::move_all_knights(bool forget_now, float forgetting_factor, bool use_sigma) {
+void Simulator::move_all_knights(float forgetting_factor, bool use_sigma) {
     std::random_device rd;
     std::mt19937 gen(rd());
     std::uniform_real_distribution<double> dist(0.0, 1.0);
@@ -55,10 +55,6 @@ void Simulator::move_all_knights(bool forget_now, float forgetting_factor, bool 
             board.swap_knight_with_empty(knight_index, target_index);
         }
     }
-
-    if (forget_now) {
-        board.make_all_knights_forget(forgetting_factor);
-    }
 }
 
 // Unused??
@@ -74,15 +70,23 @@ void Simulator::move_all_knights_n(
 
     for (int i=0; i<n_turns_omit_sigma; i++) {
         sigma_calc.reset_vals();
+        move_all_knights(forgetting_factor, false);
+
         bool perform_forgetting = (!(i%forget_after_N_turns)) ? true : false;
-        move_all_knights(perform_forgetting, forgetting_factor, false);
+        if (perform_forgetting) {
+            board.make_all_knights_forget(forgetting_factor);
+        }
     }
 
     update_sigma();
     for (int i=n_turns_omit_sigma; i<turns_count; i++) {
         // std::cout<<i<< ". SIGMA: "<<sigma<<std::endl;
+        move_all_knights(forgetting_factor, true);
+
         bool perform_forgetting = (!(i%forget_after_N_turns)) ? true : false;
-        move_all_knights(perform_forgetting, forgetting_factor, true);
+        if (perform_forgetting) {
+            board.make_all_knights_forget(forgetting_factor);
+        }
         update_sigma();
     }
 }
@@ -101,16 +105,24 @@ void Simulator::move_all_knights_n_out_sigmas(
     for (int i=0; i<n_turns_omit_sigma; i++) {
         file<<sigma<<"\n";
         sigma_calc.reset_vals();
-        bool perform_forgetting = !(i%forget_after_N_turns) ? true : false;
-        move_all_knights(perform_forgetting, forgetting_factor, false);
+        move_all_knights(forgetting_factor, false);
+
+        bool perform_forgetting = (!(i%forget_after_N_turns)) ? true : false;
+        if (perform_forgetting) {
+            board.make_all_knights_forget(forgetting_factor);
+        }
     }
 
     update_sigma();
     // Should I handle 0 sigma in second loop?
     for (int i=n_turns_omit_sigma; i<turns_count; i++) {
         file<<sigma<<"\n";
+        move_all_knights(forgetting_factor, true);
+
         bool perform_forgetting = (!(i%forget_after_N_turns)) ? true : false;
-        move_all_knights(perform_forgetting, forgetting_factor, true);
+        if (perform_forgetting) {
+            board.make_all_knights_forget(forgetting_factor);
+        }
         update_sigma();
     }
 }
@@ -130,16 +142,24 @@ void Simulator::TESTmove_all_knights_n_out_sigmas_CALC_OMIT_SIGMA(
         update_sigma();
         file<<sigma<<"\n";
         sigma_calc.reset_vals();
-        bool perform_forgetting = !(i%forget_after_N_turns) ? true : false;
-        move_all_knights(perform_forgetting, forgetting_factor, false);
+        move_all_knights(forgetting_factor, false);
+
+        bool perform_forgetting = (!(i%forget_after_N_turns)) ? true : false;
+        if (perform_forgetting) {
+            board.make_all_knights_forget(forgetting_factor);
+        }
     }
 
     update_sigma();
     // Should I handle 0 sigma in second loop?
     for (int i=n_turns_omit_sigma; i<turns_count; i++) {
         file<<sigma<<"\n";
+        move_all_knights(forgetting_factor, true);
+
         bool perform_forgetting = (!(i%forget_after_N_turns)) ? true : false;
-        move_all_knights(perform_forgetting, forgetting_factor, true);
+        if (perform_forgetting) {
+            board.make_all_knights_forget(forgetting_factor);
+        }
         update_sigma();
     }
 }
