@@ -42,6 +42,10 @@ bool Board::is_board_node_knight(int index) const {
     return board_nodes[index]->get_is_knight();
 }
 
+int Board::get_board_node_wins(int index) const {
+    return board_nodes[index]->get_wins();
+}
+
 int Board::get_random_neighbor(int index) const {
     int* neighbors = get_neighbors(index);
 
