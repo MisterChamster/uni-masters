@@ -5,6 +5,7 @@
 
 
 class BoardPrinter{
+public:
     static void print_board_sqared(const Board& board);
     static void print_board_trianglar(const Board& board);
     static void print_board_trianglar_netted(const Board& board); //don't use this function. it's ugly
