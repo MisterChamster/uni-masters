@@ -13,6 +13,8 @@ private:
     int total_nodes;
     int total_knights;
     static constexpr int neighbors_count = config::NODE_NEIGHBORS_COUNT;
+    std::vector<BoardNode*> board_nodes;
+    std::vector<BoardNode*> knight_nodes;
 
     // board_construct_reset.cpp
     void create_empty_board_fields(int in_total_nodes);
@@ -24,10 +26,6 @@ private:
     int* get_neighbors(int index) const;
 
 public:
-    // Fields
-    std::vector<BoardNode*> board_nodes;
-    std::vector<BoardNode*> knight_nodes;
-
     // board_construct_reset.cpp
     Board();
     Board(int len, float appear_prob);
