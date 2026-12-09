@@ -3,9 +3,9 @@
 #include <fstream>
 #include <string>
 
-#include "sig_meaner.h"
-#include "file_ops.h"
-#include "sot_data_file.h"
+#include "sig_meaner.hpp"
+#include "file_ops.hpp"
+#include "sot_data_file.hpp"
 
 
 // Creates an instance of sot data file and uses its 

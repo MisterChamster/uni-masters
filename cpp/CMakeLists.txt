@@ -26,7 +26,7 @@ add_executable(main_testing
 
     # board
     ${BOARD_DIR}/board.cpp
-    ${BOARD_DIR}/board_printers.cpp
+    ${BOARD_DIR}/board_printer.cpp
     ${BOARD_DIR}/board_construct_reset.cpp
     ${BOARD_DIR}/board_node.cpp
 
@@ -51,7 +51,7 @@ target_include_directories(main_testing PRIVATE
     ${INCLUDE_DIR}/board)
 # Exec locations
 set_target_properties(main_testing PROPERTIES
-    RUNTIME_OUTPUT_DIRECTORY BUILD_DIR)
+    RUNTIME_OUTPUT_DIRECTORY ${BUILD_DIR})
 
 
 # ================== EXAMPLE SOT ==================
@@ -61,7 +61,7 @@ add_executable(example_sigma_over_time
 
     # board
     ${BOARD_DIR}/board.cpp
-    # ${BOARD_DIR}/board_printers.cpp
+    # ${BOARD_DIR}/board_printer.cpp
     ${BOARD_DIR}/board_construct_reset.cpp
     ${BOARD_DIR}/board_node.cpp
 
@@ -83,7 +83,7 @@ target_include_directories(example_sigma_over_time PRIVATE
     ${INCLUDE_DIR}
     ${INCLUDE_DIR}/board)
 set_target_properties(example_sigma_over_time PROPERTIES
-    RUNTIME_OUTPUT_DIRECTORY BUILD_DIR)
+    RUNTIME_OUTPUT_DIRECTORY ${BUILD_DIR})
 
 
 # ================== SOT ==================
@@ -93,7 +93,7 @@ add_executable(sigma_over_time
 
     # board
     ${BOARD_DIR}/board.cpp
-    # ${BOARD_DIR}/board_printers.cpp
+    # ${BOARD_DIR}/board_printer.cpp
     ${BOARD_DIR}/board_construct_reset.cpp
     ${BOARD_DIR}/board_node.cpp
 
@@ -115,7 +115,7 @@ target_include_directories(sigma_over_time PRIVATE
     ${INCLUDE_DIR}
     ${INCLUDE_DIR}/board)
 set_target_properties(sigma_over_time PROPERTIES
-    RUNTIME_OUTPUT_DIRECTORY BUILD_DIR)
+    RUNTIME_OUTPUT_DIRECTORY ${BUILD_DIR})
 
 
 # ================== MEAN SIGMAS ==================
@@ -142,4 +142,4 @@ target_include_directories(mean_sigmas PRIVATE
     ${INCLUDE_DIR}
     ${INCLUDE_DIR}/board)
 set_target_properties(mean_sigmas PROPERTIES
-    RUNTIME_OUTPUT_DIRECTORY BUILD_DIR)
+    RUNTIME_OUTPUT_DIRECTORY ${BUILD_DIR})

@@ -2,8 +2,8 @@
 
 #include <vector>
 
-#include "board.h"
-#include "sigma_calc.h"
+#include "board.hpp"
+#include "sigma_calc.hpp"
 #include "config.hpp"
 
 
@@ -29,6 +29,7 @@ public:
 
     // simulator.cpp
     Board* get_board_ptr();
+    Board& get_board_ref();
 
     void move_all_knights_n(
         int turns_count,

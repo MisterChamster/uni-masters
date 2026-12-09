@@ -1,6 +1,6 @@
 #include <iostream>
 
-#include "board_node.h"
+#include "board_node.hpp"
 
 
 BoardNode::BoardNode() {
@@ -33,7 +33,7 @@ void BoardNode::forget(float forgetting_factor) {
     wins = std::round(wins*(1-forgetting_factor));
 }
 
-std::string BoardNode::get_wins_to_print(std::string midspace_char) {
+std::string BoardNode::get_wins_to_print(std::string midspace_char) const {
     if (get_is_knight()) {
         std::string stringed_num = std::to_string(get_wins());
 
@@ -45,7 +45,7 @@ std::string BoardNode::get_wins_to_print(std::string midspace_char) {
 }
 
 
-bool BoardNode::get_is_knight() {
+bool BoardNode::get_is_knight() const {
     return is_knight;
 }
 
@@ -53,7 +53,7 @@ void BoardNode::set_is_knight(bool in_is_knight) {
     is_knight = in_is_knight;
 }
 
-int BoardNode::get_i_in_indexes() {
+int BoardNode::get_i_in_indexes() const {
     return i_in_indexes;
 }
 
@@ -61,7 +61,7 @@ void BoardNode::set_i_in_indexes(int in_i) {
     i_in_indexes = in_i;
 }
 
-int BoardNode::get_index_on_board() {
+int BoardNode::get_index_on_board() const {
     return index_on_board;
 }
 
@@ -69,6 +69,6 @@ void BoardNode::set_index_on_board(int new_index) {
     index_on_board = new_index;
 }
 
-int BoardNode::get_wins() {
+int BoardNode::get_wins() const {
     return wins;
 }

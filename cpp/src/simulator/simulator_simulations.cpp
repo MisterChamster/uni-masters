@@ -1,8 +1,8 @@
 #include <iostream>
 
-#include "simulator.h"
-#include "file_ops.h"
-#include "utils.h"
+#include "simulator.hpp"
+#include "file_ops.hpp"
+#include "utils.hpp"
 #include "config.hpp"
 
 

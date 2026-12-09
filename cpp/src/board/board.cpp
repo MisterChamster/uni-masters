@@ -3,10 +3,42 @@
 #include <vector>
 #include <algorithm>
 
-#include "board.h"
+#include "board.hpp"
 
 
-int* Board::get_neighbors(int index) {
+int Board::get_edge_len() const {
+    return edge_len;
+}
+
+int Board::get_total_nodes() const {
+    return total_nodes;
+}
+
+int Board::get_total_knights() const {
+    return total_knights;
+}
+
+BoardNode& Board::get_ref_from_board_nodes(int index) {
+    return *board_nodes[index];
+}
+
+BoardNode& Board::get_ref_from_knight_nodes(int index) {
+    return *knight_nodes[index];
+}
+
+BoardNode* Board::get_ptr_from_board_nodes(int index) const {
+    return board_nodes[index];
+}
+
+BoardNode* Board::get_ptr_from_knight_nodes(int index) const {
+    return knight_nodes[index];
+}
+
+bool Board::is_board_node_knight(int index) const {
+    return board_nodes[index]->get_is_knight();
+}
+
+int* Board::get_neighbors(int index) const {
     static int neighbors[neighbors_count];
 
     neighbors[0] = (index - edge_len + total_nodes)%total_nodes;
@@ -18,7 +50,7 @@ int* Board::get_neighbors(int index) {
     return neighbors;
 }
 
-int Board::get_random_neighbor(int index) {
+int Board::get_random_neighbor(int index) const {
     int* neighbors = get_neighbors(index);
 
     std::random_device dev;
@@ -28,17 +60,17 @@ int Board::get_random_neighbor(int index) {
     return neighbors[neighbor_index];
 }
 
-int Board::get_total_knights() {
-    return total_knights;
+void Board::add_win_to_board_node(int index) {
+    board_nodes[index]->add_fight_win();
 }
 
 void Board::swap_knight_with_empty(int i_knight, int i_node) {
-    board_fields[i_knight]->set_index_on_board(i_node);
-    std::swap(board_fields[i_knight], board_fields[i_node]);
+    board_nodes[i_knight]->set_index_on_board(i_node);
+    std::swap(board_nodes[i_knight], board_nodes[i_node]);
 }
 
 void Board::swap_knights(int i_knight1, int i_knight2) {
-    board_fields[i_knight1]->set_index_on_board(i_knight2);
-    board_fields[i_knight2]->set_index_on_board(i_knight1);
-    std::swap(board_fields[i_knight1], board_fields[i_knight2]);
+    board_nodes[i_knight1]->set_index_on_board(i_knight2);
+    board_nodes[i_knight2]->set_index_on_board(i_knight1);
+    std::swap(board_nodes[i_knight1], board_nodes[i_knight2]);
 }

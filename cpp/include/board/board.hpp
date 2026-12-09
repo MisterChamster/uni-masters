@@ -2,7 +2,7 @@
 
 #include <filesystem>
 
-#include "board_node.h"
+#include "board_node.hpp"
 #include "config.hpp"
 
 
@@ -13,6 +13,8 @@ private:
     int total_nodes;
     int total_knights;
     static constexpr int neighbors_count = config::NODE_NEIGHBORS_COUNT;
+    std::vector<BoardNode*> board_nodes;
+    std::vector<BoardNode*> knight_nodes;
 
     // board_construct_reset.cpp
     void create_empty_board_fields(int in_total_nodes);
@@ -20,14 +22,7 @@ private:
     void reset_vector_fields();
     void reset_non_vectors();
 
-    // board.cpp
-    int* get_neighbors(int index);
-
 public:
-    // Fields
-    std::vector<BoardNode*> board_fields;
-    std::vector<BoardNode*> knight_nodes_adresses;
-
     // board_construct_reset.cpp
     Board();
     Board(int len, float appear_prob);
@@ -36,16 +31,18 @@ public:
     void reconstruct(int in_edge_len, float appear_prob);
 
     // board.cpp
-    int get_random_neighbor(int index);
-    int get_total_knights();
+    int get_edge_len() const;
+    int get_total_nodes() const;
+    int get_total_knights() const;
+    BoardNode& get_ref_from_board_nodes(int index);
+    BoardNode& get_ref_from_knight_nodes(int index);
+    BoardNode* get_ptr_from_board_nodes(int index) const;
+    BoardNode* get_ptr_from_knight_nodes(int index) const;
+    bool is_board_node_knight(int index) const;
+    int* get_neighbors(int index) const;
+    int get_random_neighbor(int index) const;
+
+    void add_win_to_board_node(int index);
     void swap_knight_with_empty(int i_knight, int i_node);
     void swap_knights(int i_knight1, int i_knight2);
-
-    // board_printers.cpp
-    void print_board_sqared();
-    void print_board_trianglar();
-    void print_board_trianglar_netted(); //don't use this function. it's ugly
-    void print_board_trianglar_wins(std::string midspace_char = config::DEFAULT_MIDSPACE_CHAR);
-    void print_neighbors(int n);
-    void print_knight_nodes();
 };

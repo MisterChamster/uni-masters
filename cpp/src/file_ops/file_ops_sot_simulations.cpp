@@ -5,14 +5,14 @@
 #include <iomanip>
 #include <string>
 
-#include "file_ops.h"
-#include "utils.h"
+#include "file_ops.hpp"
+#include "utils.hpp"
 #include "config.hpp"
 
 
 // simulator_simulations.cpp
 std::filesystem::path get_dirpath_output_sot(
-        std::filesystem::path& project_path, bool is_example) {
+        const std::filesystem::path& project_path, bool is_example) {
     std::string dirname = is_example ? config::ESOT_OUTS_DIR : config::SOT_OUTS_DIR;
     std::filesystem::path out_dir_path = project_path / config::OUTPUTS_DIR_NAME / dirname;
     return out_dir_path;
@@ -41,7 +41,7 @@ std::string get_sot_simulation_dir_name(
 }
 
 std::filesystem::path create_and_get_sot_simulation_dir(
-        std::filesystem::path& project_path,
+        const std::filesystem::path& project_path,
         int board_edge_len,
         int turns_count,
         float forgetting_factor,
