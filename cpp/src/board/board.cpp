@@ -6,18 +6,6 @@
 #include "board.hpp"
 
 
-int* Board::get_neighbors(int index) const {
-    static int neighbors[neighbors_count];
-
-    neighbors[0] = (index - edge_len + total_nodes)%total_nodes;
-    neighbors[1] = (index - edge_len + total_nodes)%total_nodes + 1 - ((index+1)%edge_len == 0)*edge_len;
-    neighbors[2] = index - 1 + ((index+edge_len)%edge_len == 0)*edge_len;
-    neighbors[3] = index + 1 - ((index+1)%edge_len == 0)*edge_len;
-    neighbors[4] = (index + edge_len)%total_nodes - 1 + ((index+edge_len)%edge_len == 0)*edge_len;
-    neighbors[5] = (index + edge_len)%total_nodes;
-    return neighbors;
-}
-
 int Board::get_edge_len() const {
     return edge_len;
 }
@@ -48,6 +36,18 @@ BoardNode* Board::get_ptr_from_knight_nodes(int index) const {
 
 bool Board::is_board_node_knight(int index) const {
     return board_nodes[index]->get_is_knight();
+}
+
+int* Board::get_neighbors(int index) const {
+    static int neighbors[neighbors_count];
+
+    neighbors[0] = (index - edge_len + total_nodes)%total_nodes;
+    neighbors[1] = (index - edge_len + total_nodes)%total_nodes + 1 - ((index+1)%edge_len == 0)*edge_len;
+    neighbors[2] = index - 1 + ((index+edge_len)%edge_len == 0)*edge_len;
+    neighbors[3] = index + 1 - ((index+1)%edge_len == 0)*edge_len;
+    neighbors[4] = (index + edge_len)%total_nodes - 1 + ((index+edge_len)%edge_len == 0)*edge_len;
+    neighbors[5] = (index + edge_len)%total_nodes;
+    return neighbors;
 }
 
 int Board::get_random_neighbor(int index) const {

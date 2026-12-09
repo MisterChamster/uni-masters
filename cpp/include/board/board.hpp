@@ -22,9 +22,6 @@ private:
     void reset_vector_fields();
     void reset_non_vectors();
 
-    // board.cpp
-    int* get_neighbors(int index) const;
-
 public:
     // board_construct_reset.cpp
     Board();
@@ -42,7 +39,9 @@ public:
     BoardNode* get_ptr_from_board_nodes(int index) const;
     BoardNode* get_ptr_from_knight_nodes(int index) const;
     bool is_board_node_knight(int index) const;
+    int* get_neighbors(int index) const;
     int get_random_neighbor(int index) const;
+
     void add_win_to_board_node(int index);
     void swap_knight_with_empty(int i_knight, int i_node);
     void swap_knights(int i_knight1, int i_knight2);
