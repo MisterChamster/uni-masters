@@ -14,8 +14,7 @@ int main(int argc, char* argv[]) {
     int first_sigma_n = config::FIRST_SIGMA_N;
     int last_sigma_n = -1;
 
-    SigMeaner sigmeaner;
-    sigmeaner.calc_write_sigma_means(
+    SigMeaner::calc_write_sigma_means(
         dir_path,
         first_sigma_n,
         last_sigma_n);
