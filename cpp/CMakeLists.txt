@@ -138,6 +138,7 @@ target_compile_features(mean_sigmas PRIVATE cxx_std_17)
 target_include_directories(mean_sigmas PRIVATE
     ${INCLUDE_DIR}
     ${INCLUDE_DIR}/board
-    ${INCLUDE_DIR}/common)
+    ${INCLUDE_DIR}/common
+    ${INCLUDE_DIR}/mean_sigmas)
 set_target_properties(mean_sigmas PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${BUILD_DIR})
