@@ -3,51 +3,6 @@
 #include "board.hpp"
 
 
-void Board::print_board_trianglar_netted() const {
-    int node_val = 0;
-
-    for (int i=0; i<total_nodes; i+=edge_len*2) {
-        if (board_nodes[i]->get_is_knight()) node_val++;
-        std::cout<<"  "<<node_val;
-        node_val = 0;
-
-        int j=i;
-        while (j+1<i+edge_len) {
-            if (board_nodes[j]->get_is_knight()) node_val++;
-            std::cout<<" - "<<node_val;
-            node_val = 0;
-            j++;
-        }
-
-        if (i+1<total_nodes-edge_len) {
-            std::string somestring = "  ʌ";
-            for (int l=0; l<edge_len-2; l++) somestring += "   ʌ";
-            somestring += "  /";
-            std::cout<<std::endl<<somestring<<std::endl;
-
-            if (board_nodes[j]->get_is_knight()) node_val++;
-            std::cout<<node_val;
-            node_val = 0;
-
-            for (int k=j+1; k<j+edge_len; k++) {
-                if (board_nodes[k]->get_is_knight()) node_val++;
-                std::cout<<" - "<<node_val;
-                node_val = 0;
-            }
-
-            if (j+edge_len+1<total_nodes){
-                std::string somestring = "  v";
-                for (int l=0; l<edge_len-2; l++) {
-                    somestring += "   v";
-                }
-                somestring += "  \\";
-                std::cout<<std::endl<<somestring;
-            }
-            std::cout<<std::endl;
-        }
-    }
-}
-
 void Board::print_board_trianglar_wins(std::string midspace_char) const {
     std::string num_to_print;
 
