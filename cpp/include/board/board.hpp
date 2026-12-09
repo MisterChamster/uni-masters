@@ -47,6 +47,5 @@ public:
     void swap_knights(int i_knight1, int i_knight2);
 
     // board_printers.cpp
-    void print_neighbors(int n) const;
     void print_knight_nodes() const;
 };

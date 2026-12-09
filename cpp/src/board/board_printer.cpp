@@ -1,6 +1,7 @@
 #include <iostream>
 
 #include "board_printer.hpp"
+#include "config.hpp"
 
 
 void BoardPrinter::print_board_sqared(const Board& board) {
@@ -94,8 +95,8 @@ void BoardPrinter::print_board_trianglar_netted(const Board& board) {
 }
 
 void BoardPrinter::print_board_trianglar_wins(
-    const Board& board,
-    std::string midspace_char) {
+        const Board& board,
+        std::string midspace_char) {
     int total_nodes = board.get_total_nodes();
     int edge_len = board.get_edge_len();
     std::string num_to_print;
@@ -131,7 +132,16 @@ void BoardPrinter::print_board_trianglar_wins(
     }
 }
 
-void BoardPrinter::print_neighbors(
-    const Board& board,
-    int n) {}
+void BoardPrinter::print_node_neighbors(
+        const Board& board,
+        int index) {
+    int* neighbors = board.get_neighbors(index);
+    int neighbors_count = config::NODE_NEIGHBORS_COUNT;
+
+    for (int i=0; i<neighbors_count; i++) {
+        std::cout<<neighbors[i]<<" ";
+    }
+    std::cout<<std::endl;
+}
+
 void BoardPrinter::print_knight_nodes(const Board& board) {}

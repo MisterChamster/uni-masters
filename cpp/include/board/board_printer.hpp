@@ -12,8 +12,8 @@ public:
     static void print_board_trianglar_wins(
         const Board& board,
         std::string midspace_char = config::DEFAULT_MIDSPACE_CHAR);
-    static void print_neighbors(
+    static void print_node_neighbors(
         const Board& board,
-        int n);
+        int index);
     static void print_knight_nodes(const Board& board);
 };
