@@ -12,7 +12,7 @@ SOTDataFile::SOTDataFile(std::filesystem::path in_filepath) {
 
 
 double SOTDataFile::get_mean_sigma_from_file_until_end(
-        std::ifstream& file) {
+        std::ifstream& file) const {
     double sigma_sum = 0;
     int sigmas_count = 0;
     std::string line;
@@ -35,7 +35,7 @@ double SOTDataFile::get_mean_sigma_from_file_until_end(
 
 double SOTDataFile::get_mean_sigma_from_file_for(
         std::ifstream& file,
-        int iterations) {
+        int iterations) const {
     double sigma_sum = 0;
     bool is_eof;
     std::string line;
@@ -57,7 +57,7 @@ double SOTDataFile::get_mean_sigma_from_file_for(
 
 double SOTDataFile::get_mean_sigma_from_file(
         int first_sigma_n,
-        int last_sigma_n) {
+        int last_sigma_n) const {
     std::ifstream file(filepath);
     skip_n_lines(file, first_sigma_n);
 
@@ -77,6 +77,6 @@ void SOTDataFile::set_filepath(std::filesystem::path in_filepath) {
     filepath = in_filepath;
 }
 
-std::filesystem::path SOTDataFile::get_filepath() {
+std::filesystem::path SOTDataFile::get_filepath() const {
     return filepath;
 }
