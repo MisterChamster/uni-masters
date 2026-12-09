@@ -18,6 +18,18 @@ int* Board::get_neighbors(int index) {
     return neighbors;
 }
 
+int Board::get_edge_len() {
+    return edge_len;
+}
+
+int Board::get_total_nodes() {
+    return total_nodes;
+}
+
+int Board::get_total_knights() {
+    return total_knights;
+}
+
 int Board::get_random_neighbor(int index) {
     int* neighbors = get_neighbors(index);
 
@@ -26,10 +38,6 @@ int Board::get_random_neighbor(int index) {
     std::uniform_int_distribution<std::mt19937::result_type> dist6(0, 5);
     int neighbor_index = dist6(rng);
     return neighbors[neighbor_index];
-}
-
-int Board::get_total_knights() {
-    return total_knights;
 }
 
 void Board::swap_knight_with_empty(int i_knight, int i_node) {

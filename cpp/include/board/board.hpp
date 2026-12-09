@@ -36,8 +36,10 @@ public:
     void reconstruct(int in_edge_len, float appear_prob);
 
     // board.cpp
-    int get_random_neighbor(int index);
+    int get_edge_len();
+    int get_total_nodes();
     int get_total_knights();
+    int get_random_neighbor(int index);
     void swap_knight_with_empty(int i_knight, int i_node);
     void swap_knights(int i_knight1, int i_knight2);
 
