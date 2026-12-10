@@ -1,6 +1,7 @@
 #pragma once
 
 #include <vector>
+#include <stdexcept> //temp!
 
 #include "simulator_base_runner.hpp"
 #include "config.hpp"
@@ -33,7 +34,8 @@ public:
         int turns_count,
         int forget_after_N_turns,
         float forgetting_factor,
-        int omit_sigma_turns=config::DEFAULT_TURNS_OMIT_SIGMA) override;
+        int omit_sigma_turns=config::DEFAULT_TURNS_OMIT_SIGMA) {
+            throw std::logic_error("NOT IMPLEMENTED");};
     virtual void run_simulation_out_sigmas(
         int turns_count,
         int forget_after_N_turns,
