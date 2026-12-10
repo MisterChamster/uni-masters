@@ -21,6 +21,11 @@ set(COMMONS_DIR "src/common")
 
 # include
 set(INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/include")
+set(INCLUDE_BOARD_DIR "${INCLUDE_DIR}/board")
+set(INCLUDE_SIMULATORS_DIR "${INCLUDE_DIR}/simulators")
+set(INCLUDE_SIMULATIONS_DIR "${INCLUDE_DIR}/simulations")
+set(INCLUDE_MEANSIGMA_DIR "${INCLUDE_DIR}/mean_sigmas")
+set(INCLUDE_COMMON_DIR "${INCLUDE_DIR}/common")
 
 
 # ================== TESTING ==================
@@ -53,10 +58,10 @@ target_compile_features(main_testing PRIVATE cxx_std_17)
 # Locate header files
 target_include_directories(main_testing PRIVATE
     ${INCLUDE_DIR}
-    ${INCLUDE_DIR}/board
-    ${INCLUDE_DIR}/simulators
-    ${INCLUDE_DIR}/simulations
-    ${INCLUDE_DIR}/common)
+    ${INCLUDE_BOARD_DIR}
+    ${INCLUDE_SIMULATORS_DIR}
+    ${INCLUDE_SIMULATIONS_DIR}
+    ${INCLUDE_COMMON_DIR})
 # Exec locations
 set_target_properties(main_testing PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${BUILD_DIR})
@@ -90,10 +95,10 @@ add_executable(example_sigma_over_time
 target_compile_features(example_sigma_over_time PRIVATE cxx_std_17)
 target_include_directories(example_sigma_over_time PRIVATE
     ${INCLUDE_DIR}
-    ${INCLUDE_DIR}/board
-    ${INCLUDE_DIR}/simulators
-    ${INCLUDE_DIR}/simulations
-    ${INCLUDE_DIR}/common)
+    ${INCLUDE_BOARD_DIR}
+    ${INCLUDE_SIMULATORS_DIR}
+    ${INCLUDE_SIMULATIONS_DIR}
+    ${INCLUDE_COMMON_DIR})
 set_target_properties(example_sigma_over_time PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${BUILD_DIR})
 
@@ -126,10 +131,10 @@ add_executable(sigma_over_time
 target_compile_features(sigma_over_time PRIVATE cxx_std_17)
 target_include_directories(sigma_over_time PRIVATE
     ${INCLUDE_DIR}
-    ${INCLUDE_DIR}/board
-    ${INCLUDE_DIR}/simulators
-    ${INCLUDE_DIR}/simulations
-    ${INCLUDE_DIR}/common)
+    ${INCLUDE_BOARD_DIR}
+    ${INCLUDE_SIMULATORS_DIR}
+    ${INCLUDE_SIMULATIONS_DIR}
+    ${INCLUDE_COMMON_DIR})
 set_target_properties(sigma_over_time PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${BUILD_DIR})
 
@@ -153,10 +158,9 @@ add_executable(mean_sigmas
 target_compile_features(mean_sigmas PRIVATE cxx_std_17)
 target_include_directories(mean_sigmas PRIVATE
     ${INCLUDE_DIR}
-    ${INCLUDE_DIR}/board
-    ${INCLUDE_DIR}/common
-    ${INCLUDE_DIR}/simulator_base
-    ${INCLUDE_DIR}/simulations
-    ${INCLUDE_DIR}/mean_sigmas)
+    ${INCLUDE_BOARD_DIR}
+    ${INCLUDE_SIMULATIONS_DIR}
+    ${INCLUDE_MEANSIGMA_DIR}
+    ${INCLUDE_COMMON_DIR})
 set_target_properties(mean_sigmas PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${BUILD_DIR})
