@@ -26,8 +26,8 @@ void Simulator::simulate_example_sigma_over_time(
         std::filesystem::path save_path,
         int omit_sigma_turns) = 
             calc_sigma_when_omitted ? 
-            &Simulator::TESTmove_all_knights_n_out_sigmas_CALC_OMIT_SIGMA : 
-            &Simulator::move_all_knights_n_out_sigmas;
+            &Simulator::TESTrun_simulation_out_sigmas_CALC_OMIT_SIGMA : 
+            &Simulator::run_simulation_out_sigmas;
 
     for (double curr_p : config::TEST_P_VALS) {
         std::string filename = get_sot_simulation_file_name(curr_p, file_ext);
@@ -65,7 +65,7 @@ void Simulator::simulate_sigma_over_time(
         std::filesystem::path file_path = join_path_with_filename(save_dir, filename);
 
         initialize(board_edge_len, curr_p);
-        move_all_knights_n_out_sigmas(
+        run_simulation_out_sigmas(
             turns_count,
             forget_after_N_turns,
             forgetting_factor,

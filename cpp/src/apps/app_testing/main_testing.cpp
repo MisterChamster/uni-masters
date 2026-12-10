@@ -43,7 +43,7 @@ int main(int argc, char* argv[]) {
     std::cout<<"FDBFJKFBDVHASBCHA"<<std::endl;
     std::cout<<std::endl;
 
-    // simulator.move_all_knights_n(turns_count, forget_after_N_turns, forgetting_factor);
+    // simulator.run_simulation(turns_count, forget_after_N_turns, forgetting_factor);
 
     // BoardPrinter::print_board_trianglar_wins(board_ref, ".");
     std::cout<<std::endl;
