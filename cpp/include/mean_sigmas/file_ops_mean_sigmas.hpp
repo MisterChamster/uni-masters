@@ -1,7 +1,7 @@
 #pragma once
 
 
-std::unique_ptr<std::vector<std::string>> get_file_names(
+std::unique_ptr<std::vector<std::string>> get_file_names_from_dir(
     const std::filesystem::path& dir_path,
     bool sorted);
 std::filesystem::path get_mean_sigma_filepath(
