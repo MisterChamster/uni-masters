@@ -28,6 +28,7 @@ set(COMMONS_DIR "src/common")
 
 set(SIMULATORS_DIR "src/simulators")
 set(SIMULATOR_BASE_DIR "${SIMULATORS_DIR}/simulator_base")
+set(SIMULATOR_BASERUNNER_DIR "${SIMULATORS_DIR}/simulator_base_runner")
 
 
 # ================== TESTING ==================
@@ -44,6 +45,7 @@ add_executable(main_testing
     # simulator_base
     ${SIMULATOR_BASE_DIR}/simulator_base.cpp
     ${SIMULATOR_BASE_DIR}/simulator_base_lifecycle.cpp
+    ${SIMULATOR_BASERUNNER_DIR}/simulator_base_runner.cpp
 
     # simulator
     ${SIMULATOR_DIR}/simulator.cpp
@@ -83,6 +85,7 @@ add_executable(example_sigma_over_time
     # simulator_base
     ${SIMULATOR_BASE_DIR}/simulator_base.cpp
     ${SIMULATOR_BASE_DIR}/simulator_base_lifecycle.cpp
+    ${SIMULATOR_BASERUNNER_DIR}/simulator_base_runner.cpp
 
     # simulator
     ${SIMULATOR_DIR}/simulator.cpp
@@ -119,6 +122,7 @@ add_executable(sigma_over_time
     # simulator_base
     ${SIMULATOR_BASE_DIR}/simulator_base.cpp
     ${SIMULATOR_BASE_DIR}/simulator_base_lifecycle.cpp
+    ${SIMULATOR_BASERUNNER_DIR}/simulator_base_runner.cpp
 
     # simulator
     ${SIMULATOR_DIR}/simulator.cpp

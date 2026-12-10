@@ -30,14 +30,9 @@ public:
 
     // simulator_base_runner.cpp
     using SimulatorBaseRunner::run_simulation;
+    using SimulatorBaseRunner::run_simulation_out_sigmas;
 
     // simulator.cpp
-    void run_simulation_out_sigmas(
-        int turns_count,
-        int forget_after_N_turns,
-        float forgetting_factor,
-        std::filesystem::path save_path,
-        int omit_sigma_turns=config::DEFAULT_TURNS_OMIT_SIGMA);
     void TESTrun_simulation_out_sigmas_CALC_OMIT_SIGMA(
         int turns_count,
         int forget_after_N_turns,
