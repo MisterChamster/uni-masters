@@ -42,7 +42,8 @@ add_executable(main_testing
     ${BOARD_DIR}/board_construct_reset.cpp
     ${BOARD_DIR}/board_node.cpp
 
-    # simulator_base
+    # simulators
+    ${SIMULATOR_BASE_DIR}/sigma_calc.cpp
     ${SIMULATOR_BASE_DIR}/simulator_base.cpp
     ${SIMULATOR_BASE_DIR}/simulator_base_lifecycle.cpp
     ${SIMULATOR_BASERUNNER_DIR}/simulator_base_runner.cpp
@@ -50,7 +51,6 @@ add_executable(main_testing
     # simulator
     ${SIMULATOR_DIR}/simulator.cpp
     ${SIMULATOR_DIR}/simulator_simulations.cpp
-    ${SIMULATOR_DIR}/sigma_calc.cpp
     ${SIMULATOR_DIR}/file_ops_sot_simulations.cpp
 
     # common
@@ -82,7 +82,8 @@ add_executable(example_sigma_over_time
     ${BOARD_DIR}/board_construct_reset.cpp
     ${BOARD_DIR}/board_node.cpp
 
-    # simulator_base
+    # simulators
+    ${SIMULATOR_BASE_DIR}/sigma_calc.cpp
     ${SIMULATOR_BASE_DIR}/simulator_base.cpp
     ${SIMULATOR_BASE_DIR}/simulator_base_lifecycle.cpp
     ${SIMULATOR_BASERUNNER_DIR}/simulator_base_runner.cpp
@@ -90,7 +91,6 @@ add_executable(example_sigma_over_time
     # simulator
     ${SIMULATOR_DIR}/simulator.cpp
     ${SIMULATOR_DIR}/simulator_simulations.cpp
-    ${SIMULATOR_DIR}/sigma_calc.cpp
     ${SIMULATOR_DIR}/file_ops_sot_simulations.cpp
 
     # common
@@ -119,7 +119,8 @@ add_executable(sigma_over_time
     ${BOARD_DIR}/board_construct_reset.cpp
     ${BOARD_DIR}/board_node.cpp
 
-    # simulator_base
+    # simulators
+    ${SIMULATOR_BASE_DIR}/sigma_calc.cpp
     ${SIMULATOR_BASE_DIR}/simulator_base.cpp
     ${SIMULATOR_BASE_DIR}/simulator_base_lifecycle.cpp
     ${SIMULATOR_BASERUNNER_DIR}/simulator_base_runner.cpp
@@ -127,7 +128,6 @@ add_executable(sigma_over_time
     # simulator
     ${SIMULATOR_DIR}/simulator.cpp
     ${SIMULATOR_DIR}/simulator_simulations.cpp
-    ${SIMULATOR_DIR}/sigma_calc.cpp
     ${SIMULATOR_DIR}/file_ops_sot_simulations.cpp
 
     # common
