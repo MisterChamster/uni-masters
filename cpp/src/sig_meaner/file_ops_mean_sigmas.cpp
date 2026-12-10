@@ -46,3 +46,8 @@ void skip_n_lines(std::ifstream& file, int lines_to_skip) {
         validate_unexpected_eof(is_eof);
     }
 }
+
+float get_knightprob_from_data_filename(std::string filename) {
+    float knight_prob = std::stof(filename.substr(2, filename.find(".txt") - 2));
+    return knight_prob;
+}

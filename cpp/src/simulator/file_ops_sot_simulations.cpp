@@ -65,8 +65,3 @@ std::string get_sot_simulation_file_name(double knight_probability, std::string 
     std::string filename_with_ext = add_file_ext(filename, file_ext);
     return filename_with_ext;
 }
-
-float get_knightprob_from_data_filename(std::string filename) {
-    float knight_prob = std::stof(filename.substr(2, filename.find(".txt") - 2));
-    return knight_prob;
-}

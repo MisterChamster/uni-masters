@@ -130,9 +130,6 @@ add_executable(mean_sigmas
     # app
     ${APPS_DIR}/app_mean_sigmas/mean_sigmas.cpp
 
-    # simulator
-    ${SIMULATOR_DIR}/file_ops_sot_simulations.cpp
-
     # sot data file
     ${SOTDATAFILE_DIR}/sot_data_file.cpp
 
