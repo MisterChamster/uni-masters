@@ -9,6 +9,14 @@ project(Triangle_n
 # ====== Variables ======
 set(BUILD_DIR "${CMAKE_SOURCE_DIR}/../build")
 
+# include
+set(INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/include")
+set(INCLUDE_BOARD_DIR "${INCLUDE_DIR}/board")
+set(INCLUDE_SIMULATORS_DIR "${INCLUDE_DIR}/simulators")
+set(INCLUDE_SIMULATIONS_DIR "${INCLUDE_DIR}/simulations")
+set(INCLUDE_MEANSIGMA_DIR "${INCLUDE_DIR}/mean_sigmas")
+set(INCLUDE_COMMON_DIR "${INCLUDE_DIR}/common")
+
 # src
 set(APPS_DIR "src/apps")
 set(BOARD_DIR "src/board")
@@ -18,14 +26,6 @@ set(FILEOPS_DIR "src/file_ops")
 set(SOTDATAFILE_DIR "src/sot_data_file")
 set(SIGMEANER_DIR "src/sig_meaner")
 set(COMMONS_DIR "src/common")
-
-# include
-set(INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/include")
-set(INCLUDE_BOARD_DIR "${INCLUDE_DIR}/board")
-set(INCLUDE_SIMULATORS_DIR "${INCLUDE_DIR}/simulators")
-set(INCLUDE_SIMULATIONS_DIR "${INCLUDE_DIR}/simulations")
-set(INCLUDE_MEANSIGMA_DIR "${INCLUDE_DIR}/mean_sigmas")
-set(INCLUDE_COMMON_DIR "${INCLUDE_DIR}/common")
 
 
 # ================== TESTING ==================
