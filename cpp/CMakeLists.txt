@@ -8,8 +8,8 @@ project(Triangle_n
 
 # ====== Variables ======
 set(BUILD_DIR "${CMAKE_SOURCE_DIR}/../build")
-set(INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/include")
 
+# src
 set(APPS_DIR "src/apps")
 set(BOARD_DIR "src/board")
 set(SIMULATOR_BASE_DIR "src/simulator_base")
@@ -18,6 +18,9 @@ set(FILEOPS_DIR "src/file_ops")
 set(SOTDATAFILE_DIR "src/sot_data_file")
 set(SIGMEANER_DIR "src/sig_meaner")
 set(COMMONS_DIR "src/common")
+
+# include
+set(INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/include")
 
 
 # ================== TESTING ==================
@@ -51,7 +54,7 @@ target_compile_features(main_testing PRIVATE cxx_std_17)
 target_include_directories(main_testing PRIVATE
     ${INCLUDE_DIR}
     ${INCLUDE_DIR}/board
-    ${INCLUDE_DIR}/simulator_base
+    ${INCLUDE_DIR}/simulators
     ${INCLUDE_DIR}/simulations
     ${INCLUDE_DIR}/common)
 # Exec locations
@@ -88,7 +91,7 @@ target_compile_features(example_sigma_over_time PRIVATE cxx_std_17)
 target_include_directories(example_sigma_over_time PRIVATE
     ${INCLUDE_DIR}
     ${INCLUDE_DIR}/board
-    ${INCLUDE_DIR}/simulator_base
+    ${INCLUDE_DIR}/simulators
     ${INCLUDE_DIR}/simulations
     ${INCLUDE_DIR}/common)
 set_target_properties(example_sigma_over_time PROPERTIES
@@ -124,7 +127,7 @@ target_compile_features(sigma_over_time PRIVATE cxx_std_17)
 target_include_directories(sigma_over_time PRIVATE
     ${INCLUDE_DIR}
     ${INCLUDE_DIR}/board
-    ${INCLUDE_DIR}/simulator_base
+    ${INCLUDE_DIR}/simulators
     ${INCLUDE_DIR}/simulations
     ${INCLUDE_DIR}/common)
 set_target_properties(sigma_over_time PROPERTIES
