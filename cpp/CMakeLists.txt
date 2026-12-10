@@ -33,6 +33,7 @@ add_executable(main_testing
 
     # simulator_base
     ${SIMULATOR_BASE_DIR}/simulator_base.cpp
+    ${SIMULATOR_BASE_DIR}/simulator_base_lifecycle.cpp
 
     # simulator
     ${SIMULATOR_DIR}/simulator.cpp
@@ -71,6 +72,7 @@ add_executable(example_sigma_over_time
 
     # simulator_base
     ${SIMULATOR_BASE_DIR}/simulator_base.cpp
+    ${SIMULATOR_BASE_DIR}/simulator_base_lifecycle.cpp
 
     # simulator
     ${SIMULATOR_DIR}/simulator.cpp
@@ -106,6 +108,7 @@ add_executable(sigma_over_time
 
     # simulator_base
     ${SIMULATOR_BASE_DIR}/simulator_base.cpp
+    ${SIMULATOR_BASE_DIR}/simulator_base_lifecycle.cpp
 
     # simulator
     ${SIMULATOR_DIR}/simulator.cpp
