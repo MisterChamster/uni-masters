@@ -17,7 +17,8 @@ namespace config {
     inline const std::string ESOT_FILE_EXT = "txt";
     inline const std::string ESOT_OUTS_DIR = "example_sigma_over_time";
     inline const std::string ESOT_DIRNAME_BASE = "esot_simulation";
-    inline constexpr double TEST_P_VALS[] = {0.1, 0.15, 0.2, 0.25, 0.5, 0.75, 1.0};
+    // inline constexpr double TEST_P_VALS[] = {0.1, 0.15, 0.2, 0.25, 0.5, 0.75, 1.0};
+    inline constexpr double TEST_P_VALS[] = {0.175, 0.176, 0.1765, 0.17655, 0.177, 0.178, 0.179};
 
     // Sigma Over Time
     inline const std::string SOT_FILE_EXT = "txt";
