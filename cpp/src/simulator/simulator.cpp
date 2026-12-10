@@ -7,10 +7,6 @@
 #include "config.hpp"
 
 
-double Simulator::calc_winning_prob(int wins_k1, int wins_k2, float control_param) {
-    return 1/(1+exp(control_param*(wins_k2-wins_k1)));
-}
-
 void Simulator::move_all_knights(float forgetting_factor, bool use_sigma) {
     std::random_device rd;
     std::mt19937 gen(rd());

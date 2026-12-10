@@ -17,10 +17,7 @@ private:
 
     // simulator.cpp
     using SimulatorBase::update_sigma;
-    double calc_winning_prob(
-        int wins_k1,
-        int wins_k2,
-        float control_param=config::NO_INFLUENCE_CONTROL_PARAM);
+    using SimulatorBase::calc_winning_prob;
     void move_all_knights(
         float forgetting_factor,
         bool use_sigma);

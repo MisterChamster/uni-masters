@@ -2,6 +2,7 @@
 
 #include "board.hpp"
 #include "sigma_calc.hpp"
+#include "config.hpp"
 
 
 class SimulatorBase{
@@ -15,4 +16,8 @@ public:
     Board& get_board_ref();
 
     void update_sigma();
+    double calc_winning_prob(
+        int wins_k1,
+        int wins_k2,
+        float control_param=config::NO_INFLUENCE_CONTROL_PARAM);
 };
