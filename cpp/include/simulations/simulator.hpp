@@ -21,14 +21,12 @@ private:
     using SimulatorBase::move_all_knights;
 
 public:
-    // simulator_construct_reset.cpp
-    Simulator();
-    Simulator(int board_edge_len, double knight_probability);
-    void initialize(int board_edge_len, double knight_probability);
-    void full_reset();
-    void reconstruct(int board_edge_len, double knight_probability);
-
     // simulator_base.cpp
+    using SimulatorBase::SimulatorBase;
+    using SimulatorBase::initialize;
+    using SimulatorBase::full_reset;
+    using SimulatorBase::reconstruct;
+
     using SimulatorBase::get_board_ptr;
     using SimulatorBase::get_board_ref;
 
