@@ -13,4 +13,6 @@ public:
 
     Board* get_board_ptr();
     Board& get_board_ref();
+
+    void update_sigma();
 };

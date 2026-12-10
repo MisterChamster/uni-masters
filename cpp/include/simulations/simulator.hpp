@@ -16,7 +16,7 @@ private:
     using SimulatorBase::sigma_calc;
 
     // simulator.cpp
-    void update_sigma();
+    using SimulatorBase::update_sigma;
     double calc_winning_prob(
         int wins_k1,
         int wins_k2,

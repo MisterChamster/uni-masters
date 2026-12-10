@@ -7,10 +7,6 @@
 #include "config.hpp"
 
 
-void Simulator::update_sigma() {
-    sigma = sigma_calc.get_sigma_and_reset();
-}
-
 double Simulator::calc_winning_prob(int wins_k1, int wins_k2, float control_param) {
     return 1/(1+exp(control_param*(wins_k2-wins_k1)));
 }

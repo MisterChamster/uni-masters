@@ -31,6 +31,7 @@ add_executable(main_testing
     ${BOARD_DIR}/board_node.cpp
 
     # simulator
+    ${SIMULATOR_DIR}/simulator_base.cpp
     ${SIMULATOR_DIR}/simulator.cpp
     ${SIMULATOR_DIR}/simulator_construct_reset.cpp
     ${SIMULATOR_DIR}/simulator_simulations.cpp
@@ -66,6 +67,7 @@ add_executable(example_sigma_over_time
     ${BOARD_DIR}/board_node.cpp
 
     # simulator
+    ${SIMULATOR_DIR}/simulator_base.cpp
     ${SIMULATOR_DIR}/simulator.cpp
     ${SIMULATOR_DIR}/simulator_construct_reset.cpp
     ${SIMULATOR_DIR}/simulator_simulations.cpp
@@ -98,6 +100,7 @@ add_executable(sigma_over_time
     ${BOARD_DIR}/board_node.cpp
 
     # simulator
+    ${SIMULATOR_DIR}/simulator_base.cpp
     ${SIMULATOR_DIR}/simulator.cpp
     ${SIMULATOR_DIR}/simulator_construct_reset.cpp
     ${SIMULATOR_DIR}/simulator_simulations.cpp
