@@ -15,12 +15,10 @@ private:
     using SimulatorBase::sigma;
     using SimulatorBase::sigma_calc;
 
-    // simulator.cpp
+    // simulator_base.cpp
     using SimulatorBase::update_sigma;
     using SimulatorBase::calc_winning_prob;
-    void move_all_knights(
-        float forgetting_factor,
-        bool use_sigma);
+    using SimulatorBase::move_all_knights;
 
 public:
     // simulator_construct_reset.cpp
@@ -30,10 +28,11 @@ public:
     void full_reset();
     void reconstruct(int board_edge_len, double knight_probability);
 
-    // simulator.cpp
+    // simulator_base.cpp
     using SimulatorBase::get_board_ptr;
     using SimulatorBase::get_board_ref;
 
+    // simulator.cpp
     void move_all_knights_n(
         int turns_count,
         int forget_after_N_turns,
