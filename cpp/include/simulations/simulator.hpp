@@ -2,12 +2,13 @@
 
 #include <vector>
 
+#include "simulator_base.hpp"
 #include "board.hpp"
 #include "sigma_calc.hpp"
 #include "config.hpp"
 
 
-class Simulator {
+class Simulator : public SimulatorBase {
 private:
     // Fields
     Board board;
