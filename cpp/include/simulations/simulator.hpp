@@ -10,10 +10,10 @@
 
 class Simulator : public SimulatorBase {
 private:
-    // Fields
-    Board board;
-    double sigma;
-    SigmaCalculator sigma_calc;
+    // Fields (explicit)
+    using SimulatorBase::board;
+    using SimulatorBase::sigma;
+    using SimulatorBase::sigma_calc;
 
     // simulator.cpp
     void move_all_knights(
