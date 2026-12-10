@@ -34,8 +34,8 @@ public:
     void reconstruct(int board_edge_len, double knight_probability);
 
     // simulator.cpp
-    Board* get_board_ptr();
-    Board& get_board_ref();
+    using SimulatorBase::get_board_ptr;
+    using SimulatorBase::get_board_ref;
 
     void move_all_knights_n(
         int turns_count,

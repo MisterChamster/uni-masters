@@ -11,4 +11,6 @@ public:
     double sigma;
     SigmaCalculator sigma_calc;
 
+    Board* get_board_ptr();
+    Board& get_board_ref();
 };
