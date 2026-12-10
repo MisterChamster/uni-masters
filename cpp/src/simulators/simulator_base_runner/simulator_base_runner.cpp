@@ -1,7 +1,7 @@
 #include "simulator_base_runner.hpp"
 
 
-void Simulator::run_simulation(
+void SimulatorBaseRunner::run_simulation(
         int turns_count,
         int forget_after_N_turns,
         float forgetting_factor,
