@@ -2,33 +2,31 @@
 
 #include <vector>
 
-#include "simulator_base.hpp"
-#include "board.hpp"
-#include "sigma_calc.hpp"
+#include "simulator_base_runner.hpp"
 #include "config.hpp"
 
 
-class Simulator : public SimulatorBase {
+class Simulator : public SimulatorBaseRunner {
 private:
     // Fields (explicit)
-    using SimulatorBase::board;
-    using SimulatorBase::sigma;
-    using SimulatorBase::sigma_calc;
+    using SimulatorBaseRunner::board;
+    using SimulatorBaseRunner::sigma;
+    using SimulatorBaseRunner::sigma_calc;
 
     // simulator_base.cpp
-    using SimulatorBase::update_sigma;
-    using SimulatorBase::calc_winning_prob;
-    using SimulatorBase::move_all_knights;
+    using SimulatorBaseRunner::update_sigma;
+    using SimulatorBaseRunner::calc_winning_prob;
+    using SimulatorBaseRunner::move_all_knights;
 
 public:
-    // simulator_base.cpp
-    using SimulatorBase::SimulatorBase;
-    using SimulatorBase::initialize;
-    using SimulatorBase::full_reset;
-    using SimulatorBase::reconstruct;
+    // simulator_base_lifecycle.cpp
+    using SimulatorBaseRunner::SimulatorBaseRunner;
+    using SimulatorBaseRunner::initialize;
+    using SimulatorBaseRunner::full_reset;
+    using SimulatorBaseRunner::reconstruct;
 
-    using SimulatorBase::get_board_ptr;
-    using SimulatorBase::get_board_ref;
+    using SimulatorBaseRunner::get_board_ptr;
+    using SimulatorBaseRunner::get_board_ref;
 
     // simulator.cpp
     void run_simulation(
