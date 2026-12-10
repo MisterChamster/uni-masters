@@ -3,7 +3,7 @@
 
 class SigmaCalculator {
 private:
-    double winning_probs_squared_sum;
+    double winning_probs_sum_of_squares;
     double winning_probs_sum;
     int fight_count;
 
