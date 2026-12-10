@@ -41,5 +41,6 @@ public:
         int forget_after_N_turns,
         float forgetting_factor,
         std::filesystem::path save_path,
-        int omit_sigma_turns=config::DEFAULT_TURNS_OMIT_SIGMA) override;
+        int omit_sigma_turns=config::DEFAULT_TURNS_OMIT_SIGMA
+            ) override;
 };
