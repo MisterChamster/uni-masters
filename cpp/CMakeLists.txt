@@ -12,6 +12,7 @@ set(INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/include")
 
 set(APPS_DIR "src/apps")
 set(BOARD_DIR "src/board")
+set(SIMULATOR_BASE_DIR "src/simulator_base")
 set(SIMULATOR_DIR "src/simulator")
 set(FILEOPS_DIR "src/file_ops")
 set(SOTDATAFILE_DIR "src/sot_data_file")
@@ -30,8 +31,10 @@ add_executable(main_testing
     ${BOARD_DIR}/board_construct_reset.cpp
     ${BOARD_DIR}/board_node.cpp
 
+    # simulator_base
+    ${SIMULATOR_BASE_DIR}/simulator_base.cpp
+
     # simulator
-    ${SIMULATOR_DIR}/simulator_base.cpp
     ${SIMULATOR_DIR}/simulator.cpp
     ${SIMULATOR_DIR}/simulator_simulations.cpp
     ${SIMULATOR_DIR}/sigma_calc.cpp
@@ -65,8 +68,10 @@ add_executable(example_sigma_over_time
     ${BOARD_DIR}/board_construct_reset.cpp
     ${BOARD_DIR}/board_node.cpp
 
+    # simulator_base
+    ${SIMULATOR_BASE_DIR}/simulator_base.cpp
+
     # simulator
-    ${SIMULATOR_DIR}/simulator_base.cpp
     ${SIMULATOR_DIR}/simulator.cpp
     ${SIMULATOR_DIR}/simulator_simulations.cpp
     ${SIMULATOR_DIR}/sigma_calc.cpp
@@ -97,8 +102,10 @@ add_executable(sigma_over_time
     ${BOARD_DIR}/board_construct_reset.cpp
     ${BOARD_DIR}/board_node.cpp
 
+    # simulator_base
+    ${SIMULATOR_BASE_DIR}/simulator_base.cpp
+
     # simulator
-    ${SIMULATOR_DIR}/simulator_base.cpp
     ${SIMULATOR_DIR}/simulator.cpp
     ${SIMULATOR_DIR}/simulator_simulations.cpp
     ${SIMULATOR_DIR}/sigma_calc.cpp
