@@ -20,12 +20,14 @@ set(INCLUDE_COMMON_DIR "${INCLUDE_DIR}/common")
 # src
 set(APPS_DIR "src/apps")
 set(BOARD_DIR "src/board")
-set(SIMULATORS_DIR "src/simulators")
 set(SIMULATOR_DIR "src/simulator")
 set(FILEOPS_DIR "src/file_ops")
 set(SOTDATAFILE_DIR "src/sot_data_file")
 set(SIGMEANER_DIR "src/sig_meaner")
 set(COMMONS_DIR "src/common")
+
+set(SIMULATORS_DIR "src/simulators")
+set(SIMULATOR_BASE_DIR "${SIMULATORS_DIR}/simulator_base")
 
 
 # ================== TESTING ==================
@@ -40,8 +42,8 @@ add_executable(main_testing
     ${BOARD_DIR}/board_node.cpp
 
     # simulator_base
-    ${SIMULATORS_DIR}/simulator_base.cpp
-    ${SIMULATORS_DIR}/simulator_base_lifecycle.cpp
+    ${SIMULATOR_BASE_DIR}/simulator_base.cpp
+    ${SIMULATOR_BASE_DIR}/simulator_base_lifecycle.cpp
 
     # simulator
     ${SIMULATOR_DIR}/simulator.cpp
@@ -79,8 +81,8 @@ add_executable(example_sigma_over_time
     ${BOARD_DIR}/board_node.cpp
 
     # simulator_base
-    ${SIMULATORS_DIR}/simulator_base.cpp
-    ${SIMULATORS_DIR}/simulator_base_lifecycle.cpp
+    ${SIMULATOR_BASE_DIR}/simulator_base.cpp
+    ${SIMULATOR_BASE_DIR}/simulator_base_lifecycle.cpp
 
     # simulator
     ${SIMULATOR_DIR}/simulator.cpp
@@ -115,8 +117,8 @@ add_executable(sigma_over_time
     ${BOARD_DIR}/board_node.cpp
 
     # simulator_base
-    ${SIMULATORS_DIR}/simulator_base.cpp
-    ${SIMULATORS_DIR}/simulator_base_lifecycle.cpp
+    ${SIMULATOR_BASE_DIR}/simulator_base.cpp
+    ${SIMULATOR_BASE_DIR}/simulator_base_lifecycle.cpp
 
     # simulator
     ${SIMULATOR_DIR}/simulator.cpp
