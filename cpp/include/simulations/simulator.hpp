@@ -28,12 +28,10 @@ public:
     using SimulatorBaseRunner::get_board_ptr;
     using SimulatorBaseRunner::get_board_ref;
 
+    // simulator_base_runner.cpp
+    using SimulatorBaseRunner::run_simulation;
+
     // simulator.cpp
-    void run_simulation(
-        int turns_count,
-        int forget_after_N_turns,
-        float forgetting_factor,
-        int omit_sigma_turns=config::DEFAULT_TURNS_OMIT_SIGMA);
     void run_simulation_out_sigmas(
         int turns_count,
         int forget_after_N_turns,
