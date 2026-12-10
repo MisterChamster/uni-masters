@@ -16,14 +16,14 @@ private:
     using SimulatorBase::sigma_calc;
 
     // simulator.cpp
-    void move_all_knights(
-        float forgetting_factor,
-        bool use_sigma);
+    void update_sigma();
     double calc_winning_prob(
         int wins_k1,
         int wins_k2,
         float control_param=config::NO_INFLUENCE_CONTROL_PARAM);
-    void update_sigma();
+    void move_all_knights(
+        float forgetting_factor,
+        bool use_sigma);
 
 public:
     // simulator_construct_reset.cpp
