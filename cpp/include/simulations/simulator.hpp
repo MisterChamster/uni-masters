@@ -2,52 +2,38 @@
 
 #include <vector>
 
-#include "board.hpp"
-#include "sigma_calc.hpp"
+#include "simulator_base_runner.hpp"
 #include "config.hpp"
 
 
-class Simulator {
+class Simulator : public SimulatorBaseRunner {
 private:
-    // Fields
-    Board board;
-    double sigma;
-    SigmaCalculator sigma_calc;
+    // Fields (explicit)
+    using SimulatorBaseRunner::board;
+    using SimulatorBaseRunner::sigma;
+    using SimulatorBaseRunner::sigma_calc;
 
-    // simulator.cpp
-    void move_all_knights(
-        float forgetting_factor,
-        bool use_sigma);
-    double calc_winning_prob(
-        int wins_k1,
-        int wins_k2,
-        float control_param=config::NO_INFLUENCE_CONTROL_PARAM);
-    void update_sigma();
+    // simulator_base.cpp
+    using SimulatorBaseRunner::update_sigma;
+    using SimulatorBaseRunner::calc_winning_prob;
+    using SimulatorBaseRunner::move_all_knights;
 
 public:
-    // simulator_construct_reset.cpp
-    Simulator();
-    Simulator(int board_edge_len, double knight_probability);
-    void initialize(int board_edge_len, double knight_probability);
-    void full_reset();
-    void reconstruct(int board_edge_len, double knight_probability);
+    // simulator_base_lifecycle.cpp
+    using SimulatorBaseRunner::SimulatorBaseRunner;
+    using SimulatorBaseRunner::initialize;
+    using SimulatorBaseRunner::full_reset;
+    using SimulatorBaseRunner::reconstruct;
+
+    using SimulatorBaseRunner::get_board_ptr;
+    using SimulatorBaseRunner::get_board_ref;
+
+    // simulator_base_runner.cpp
+    using SimulatorBaseRunner::run_simulation;
+    using SimulatorBaseRunner::run_simulation_out_sigmas;
 
     // simulator.cpp
-    Board* get_board_ptr();
-    Board& get_board_ref();
-
-    void move_all_knights_n(
-        int turns_count,
-        int forget_after_N_turns,
-        float forgetting_factor,
-        int omit_sigma_turns=config::DEFAULT_TURNS_OMIT_SIGMA);
-    void move_all_knights_n_out_sigmas(
-        int turns_count,
-        int forget_after_N_turns,
-        float forgetting_factor,
-        std::filesystem::path save_path,
-        int omit_sigma_turns=config::DEFAULT_TURNS_OMIT_SIGMA);
-    void TESTmove_all_knights_n_out_sigmas_CALC_OMIT_SIGMA(
+    void TESTrun_simulation_out_sigmas_CALC_OMIT_SIGMA(
         int turns_count,
         int forget_after_N_turns,
         float forgetting_factor,

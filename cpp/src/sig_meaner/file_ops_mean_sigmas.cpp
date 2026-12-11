@@ -9,13 +9,12 @@
 #include "config.hpp"
 
 
-std::unique_ptr<std::vector<std::string>> get_file_names(
+std::unique_ptr<std::vector<std::string>> get_file_names_from_dir(
         const std::filesystem::path& dir_path,
         bool sorted) {
     auto files = std::make_unique<std::vector<std::string>>();
 
-    for (const auto& entry : std::filesystem::directory_iterator(dir_path))
-    {
+    for (const auto& entry : std::filesystem::directory_iterator(dir_path)) {
         if (entry.is_regular_file())
             files->push_back(entry.path().filename().string());
     }
@@ -46,4 +45,9 @@ void skip_n_lines(std::ifstream& file, int lines_to_skip) {
         bool is_eof = !std::getline(file, dummy);
         validate_unexpected_eof(is_eof);
     }
+}
+
+float get_knightprob_from_data_filename(std::string filename) {
+    float knight_prob = std::stof(filename.substr(2, filename.find(".txt") - 2));
+    return knight_prob;
 }

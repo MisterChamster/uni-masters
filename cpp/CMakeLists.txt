@@ -8,8 +8,16 @@ project(Triangle_n
 
 # ====== Variables ======
 set(BUILD_DIR "${CMAKE_SOURCE_DIR}/../build")
-set(INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/include")
 
+# include
+set(INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/include")
+set(INCLUDE_BOARD_DIR "${INCLUDE_DIR}/board")
+set(INCLUDE_SIMULATORS_DIR "${INCLUDE_DIR}/simulators")
+set(INCLUDE_SIMULATIONS_DIR "${INCLUDE_DIR}/simulations")
+set(INCLUDE_MEANSIGMA_DIR "${INCLUDE_DIR}/mean_sigmas")
+set(INCLUDE_COMMON_DIR "${INCLUDE_DIR}/common")
+
+# src
 set(APPS_DIR "src/apps")
 set(BOARD_DIR "src/board")
 set(SIMULATOR_DIR "src/simulator")
@@ -17,6 +25,10 @@ set(FILEOPS_DIR "src/file_ops")
 set(SOTDATAFILE_DIR "src/sot_data_file")
 set(SIGMEANER_DIR "src/sig_meaner")
 set(COMMONS_DIR "src/common")
+
+set(SIMULATORS_DIR "src/simulators")
+set(SIMULATOR_BASE_DIR "${SIMULATORS_DIR}/simulator_base")
+set(SIMULATOR_BASERUNNER_DIR "${SIMULATORS_DIR}/simulator_base_runner")
 
 
 # ================== TESTING ==================
@@ -30,11 +42,15 @@ add_executable(main_testing
     ${BOARD_DIR}/board_construct_reset.cpp
     ${BOARD_DIR}/board_node.cpp
 
+    # simulators
+    ${SIMULATOR_BASE_DIR}/sigma_calc.cpp
+    ${SIMULATOR_BASE_DIR}/simulator_base.cpp
+    ${SIMULATOR_BASE_DIR}/simulator_base_lifecycle.cpp
+    ${SIMULATOR_BASERUNNER_DIR}/simulator_base_runner.cpp
+
     # simulator
     ${SIMULATOR_DIR}/simulator.cpp
-    ${SIMULATOR_DIR}/simulator_construct_reset.cpp
     ${SIMULATOR_DIR}/simulator_simulations.cpp
-    ${SIMULATOR_DIR}/sigma_calc.cpp
     ${SIMULATOR_DIR}/file_ops_sot_simulations.cpp
 
     # common
@@ -46,9 +62,10 @@ target_compile_features(main_testing PRIVATE cxx_std_17)
 # Locate header files
 target_include_directories(main_testing PRIVATE
     ${INCLUDE_DIR}
-    ${INCLUDE_DIR}/board
-    ${INCLUDE_DIR}/simulations
-    ${INCLUDE_DIR}/common)
+    ${INCLUDE_BOARD_DIR}
+    ${INCLUDE_SIMULATORS_DIR}
+    ${INCLUDE_SIMULATIONS_DIR}
+    ${INCLUDE_COMMON_DIR})
 # Exec locations
 set_target_properties(main_testing PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${BUILD_DIR})
@@ -65,11 +82,15 @@ add_executable(example_sigma_over_time
     ${BOARD_DIR}/board_construct_reset.cpp
     ${BOARD_DIR}/board_node.cpp
 
+    # simulators
+    ${SIMULATOR_BASE_DIR}/sigma_calc.cpp
+    ${SIMULATOR_BASE_DIR}/simulator_base.cpp
+    ${SIMULATOR_BASE_DIR}/simulator_base_lifecycle.cpp
+    ${SIMULATOR_BASERUNNER_DIR}/simulator_base_runner.cpp
+
     # simulator
     ${SIMULATOR_DIR}/simulator.cpp
-    ${SIMULATOR_DIR}/simulator_construct_reset.cpp
     ${SIMULATOR_DIR}/simulator_simulations.cpp
-    ${SIMULATOR_DIR}/sigma_calc.cpp
     ${SIMULATOR_DIR}/file_ops_sot_simulations.cpp
 
     # common
@@ -79,9 +100,10 @@ add_executable(example_sigma_over_time
 target_compile_features(example_sigma_over_time PRIVATE cxx_std_17)
 target_include_directories(example_sigma_over_time PRIVATE
     ${INCLUDE_DIR}
-    ${INCLUDE_DIR}/board
-    ${INCLUDE_DIR}/simulations
-    ${INCLUDE_DIR}/common)
+    ${INCLUDE_BOARD_DIR}
+    ${INCLUDE_SIMULATORS_DIR}
+    ${INCLUDE_SIMULATIONS_DIR}
+    ${INCLUDE_COMMON_DIR})
 set_target_properties(example_sigma_over_time PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${BUILD_DIR})
 
@@ -97,11 +119,15 @@ add_executable(sigma_over_time
     ${BOARD_DIR}/board_construct_reset.cpp
     ${BOARD_DIR}/board_node.cpp
 
+    # simulators
+    ${SIMULATOR_BASE_DIR}/sigma_calc.cpp
+    ${SIMULATOR_BASE_DIR}/simulator_base.cpp
+    ${SIMULATOR_BASE_DIR}/simulator_base_lifecycle.cpp
+    ${SIMULATOR_BASERUNNER_DIR}/simulator_base_runner.cpp
+
     # simulator
     ${SIMULATOR_DIR}/simulator.cpp
-    ${SIMULATOR_DIR}/simulator_construct_reset.cpp
     ${SIMULATOR_DIR}/simulator_simulations.cpp
-    ${SIMULATOR_DIR}/sigma_calc.cpp
     ${SIMULATOR_DIR}/file_ops_sot_simulations.cpp
 
     # common
@@ -111,9 +137,10 @@ add_executable(sigma_over_time
 target_compile_features(sigma_over_time PRIVATE cxx_std_17)
 target_include_directories(sigma_over_time PRIVATE
     ${INCLUDE_DIR}
-    ${INCLUDE_DIR}/board
-    ${INCLUDE_DIR}/simulations
-    ${INCLUDE_DIR}/common)
+    ${INCLUDE_BOARD_DIR}
+    ${INCLUDE_SIMULATORS_DIR}
+    ${INCLUDE_SIMULATIONS_DIR}
+    ${INCLUDE_COMMON_DIR})
 set_target_properties(sigma_over_time PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${BUILD_DIR})
 
@@ -122,9 +149,6 @@ set_target_properties(sigma_over_time PROPERTIES
 add_executable(mean_sigmas
     # app
     ${APPS_DIR}/app_mean_sigmas/mean_sigmas.cpp
-
-    # simulator
-    ${SIMULATOR_DIR}/file_ops_sot_simulations.cpp
 
     # sot data file
     ${SOTDATAFILE_DIR}/sot_data_file.cpp
@@ -140,9 +164,9 @@ add_executable(mean_sigmas
 target_compile_features(mean_sigmas PRIVATE cxx_std_17)
 target_include_directories(mean_sigmas PRIVATE
     ${INCLUDE_DIR}
-    ${INCLUDE_DIR}/board
-    ${INCLUDE_DIR}/common
-    ${INCLUDE_DIR}/simulations
-    ${INCLUDE_DIR}/mean_sigmas)
+    ${INCLUDE_BOARD_DIR}
+    ${INCLUDE_SIMULATIONS_DIR}
+    ${INCLUDE_MEANSIGMA_DIR}
+    ${INCLUDE_COMMON_DIR})
 set_target_properties(mean_sigmas PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${BUILD_DIR})
