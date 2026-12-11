@@ -30,7 +30,7 @@ public:
 
     // simulator_base_runner.cpp
     using SimulatorBaseRunner::run_simulation;
-    using SimulatorBaseRunner::run_simulation_out_sigmas;
+    using SimulatorBaseRunner::run_simulation_write;
 
     // simulator.cpp
     void TESTrun_simulation_out_sigmas_CALC_OMIT_SIGMA(

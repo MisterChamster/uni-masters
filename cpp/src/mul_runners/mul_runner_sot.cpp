@@ -29,7 +29,7 @@ void MulRunnerSOT::simulate_sigma_over_time(
         std::filesystem::path file_path = join_path_with_filename(save_dir, filename);
 
         simulator->initialize(board_edge_len, curr_p);
-        simulator->run_simulation_out_sigmas(
+        simulator->run_simulation_write(
             turns_count,
             forget_after_N_turns,
             forgetting_factor,

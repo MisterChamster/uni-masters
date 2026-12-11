@@ -32,7 +32,7 @@ public:
         int forget_after_N_turns,
         float forgetting_factor,
         int omit_sigma_turns=config::DEFAULT_TURNS_OMIT_SIGMA);
-    virtual void run_simulation_out_sigmas(
+    virtual void run_simulation_write(
         int turns_count,
         int forget_after_N_turns,
         float forgetting_factor,

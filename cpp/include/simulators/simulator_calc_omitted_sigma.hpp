@@ -42,7 +42,7 @@ public:
         float forgetting_factor,
         int omit_sigma_turns=config::DEFAULT_TURNS_OMIT_SIGMA) {
             throw std::logic_error("NOT IMPLEMENTED");};
-    void run_simulation_out_sigmas(
+    void run_simulation_write(
         int turns_count,
         int forget_after_N_turns,
         float forgetting_factor,
