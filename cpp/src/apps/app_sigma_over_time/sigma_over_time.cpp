@@ -3,9 +3,7 @@
 #include <vector>
 
 #include "mul_runner_sot.hpp"
-#include "file_ops_sot_simulations.hpp"
 #include "file_ops_common.hpp"
-#include "mul_runner_sot.hpp"
 
 
 int main(int argc, char* argv[]) {

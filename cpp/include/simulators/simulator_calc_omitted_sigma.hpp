@@ -36,13 +36,13 @@ public:
     // to have both. This way, other classes can still inherit from 
     // SimulatorBaseRunner, but this particular one will inherit from single
     // runner, thus not breaking LSP
-    virtual void run_simulation(
+    void run_simulation(
         int turns_count,
         int forget_after_N_turns,
         float forgetting_factor,
         int omit_sigma_turns=config::DEFAULT_TURNS_OMIT_SIGMA) {
             throw std::logic_error("NOT IMPLEMENTED");};
-    virtual void run_simulation_out_sigmas(
+    void run_simulation_out_sigmas(
         int turns_count,
         int forget_after_N_turns,
         float forgetting_factor,
