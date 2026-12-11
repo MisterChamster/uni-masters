@@ -1,6 +1,6 @@
 #pragma once
 
-#include <vector>
+#include <filesystem>
 
 #include "simulator_base_runner.hpp"
 #include "config.hpp"
@@ -41,18 +41,16 @@ public:
         int omit_sigma_turns=config::DEFAULT_TURNS_OMIT_SIGMA);
 
     // simulator_simulations.cpp
-    void simulate_example_sigma_over_time(
+    void simulate_example_sigma_over_time_normal(
         int board_edge_len,
         int turns_count,
         int forget_after_N_turns,
         float forgetting_factor,
         std::filesystem::path project_path,
-        int omit_sigma_turns=config::DEFAULT_TURNS_OMIT_SIGMA,
-        bool calc_sigma_when_omitted=false);
-    void simulate_sigma_over_time(
+        int omit_sigma_turns=config::DEFAULT_TURNS_OMIT_SIGMA);
+    void simulate_example_sigma_over_time_calc_when_omit(
         int board_edge_len,
         int turns_count,
-        const std::vector<double>& knight_probs,
         int forget_after_N_turns,
         float forgetting_factor,
         std::filesystem::path project_path,

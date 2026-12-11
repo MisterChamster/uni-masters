@@ -1,0 +1,13 @@
+#pragma once
+
+#include <memory>
+
+#include "simulator_base_runner.hpp"
+
+
+class MulRunnerBase {
+public:
+    std::unique_ptr<SimulatorBaseRunner> simulator;
+
+    explicit MulRunnerBase(std::unique_ptr<SimulatorBaseRunner> s);
+};
