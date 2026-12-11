@@ -31,6 +31,7 @@ set(COMMONS_DIR "src/common")
 set(SIMULATORS_DIR "src/simulators")
 set(SIMULATOR_BASE_DIR "${SIMULATORS_DIR}/simulator_base")
 set(SIMULATOR_BASERUNNER_DIR "${SIMULATORS_DIR}/simulator_base_runner")
+set(SIMULATOR_MEANRUNS_DIR "${SIMULATORS_DIR}/simulator_mean_runs")
 
 
 # ================== TESTING ==================
@@ -179,16 +180,40 @@ set_target_properties(mean_sigmas PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${BUILD_DIR})
 
 
-# ================== MEAN SIGMAS ==================
+# ================== MEAN RUNS ==================
 add_executable(mean_runs
     # app
     ${APPS_DIR}/app_mean_runs/mean_runs.cpp
+
+    # board
+    ${BOARD_DIR}/board.cpp
+    # ${BOARD_DIR}/board_printer.cpp
+    ${BOARD_DIR}/board_construct_reset.cpp
+    ${BOARD_DIR}/board_node.cpp
+
+    # simulators
+    ${SIMULATOR_BASE_DIR}/sigma_calc.cpp
+    ${SIMULATOR_BASE_DIR}/simulator_base.cpp
+    ${SIMULATOR_BASE_DIR}/simulator_base_lifecycle.cpp
+    ${SIMULATOR_BASERUNNER_DIR}/simulator_base_runner.cpp
+    ${SIMULATOR_MEANRUNS_DIR}/simulator_mean_runs.cpp
+
+    # # sot data file
+    # ${SOTDATAFILE_DIR}/sot_data_file.cpp
+
+    # # sig meaner
+    # ${SIGMEANER_DIR}/sig_meaner.cpp
+    # ${SIGMEANER_DIR}/file_ops_mean_sigmas.cpp
+
+    # # common
+    # ${COMMONS_DIR}/utils.cpp
+    # ${COMMONS_DIR}/file_ops_common.cpp
 )
 target_compile_features(mean_runs PRIVATE cxx_std_17)
 target_include_directories(mean_runs PRIVATE
     ${INCLUDE_DIR}
     ${INCLUDE_BOARD_DIR}
-    ${INCLUDE_SIMULATIONS_DIR}
+    ${INCLUDE_SIMULATORS_DIR}
     ${INCLUDE_MEANSIGMA_DIR}
     ${INCLUDE_COMMON_DIR})
 set_target_properties(mean_runs PROPERTIES
