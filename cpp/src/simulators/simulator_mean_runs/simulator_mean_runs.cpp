@@ -13,8 +13,8 @@ void SimulatorMeanRuns::run_simulation(
         turns_count :
         omit_sigma_turns;
 
-    turun_sigma_sum.reserve(turns_count);
-    std::cout<<turun_sigma_sum[0]<<std::endl;
-    turun_sigma_sum[0]=1;
-    std::cout<<turun_sigma_sum[0]<<std::endl;
+    turn_sigma_sum.reserve(turns_count);
+    std::cout<<turn_sigma_sum[0]<<std::endl;
+    turn_sigma_sum[0]=1;
+    std::cout<<turn_sigma_sum[0]<<std::endl;
 }

@@ -29,7 +29,7 @@ public:
     using SimulatorBaseRunner::get_board_ref;
 
     int runs;
-    std::vector<double> turun_sigma_sum;
+    std::vector<double> turn_sigma_sum;
 
     void run_simulation(
         int turns_count,
