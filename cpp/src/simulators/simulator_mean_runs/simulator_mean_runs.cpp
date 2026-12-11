@@ -3,6 +3,7 @@
 #include "simulator_mean_runs.hpp"
 
 
+// This method is awful and should be fixed THOROUGHLY
 void SimulatorMeanRuns::run_simulation(
         int turns_count,
         int forget_after_N_turns,
@@ -13,11 +14,6 @@ void SimulatorMeanRuns::run_simulation(
         turns_count :
         omit_sigma_turns;
 
-    // turn_sigma_sum.reserve(turns_count);
-    // std::cout<<turn_sigma_sum[0]<<std::endl;
-    // turn_sigma_sum[0]=1;
-    // std::cout<<turn_sigma_sum[0]<<std::endl;
-
     for (int i=0; i<n_turns_omit_sigma; i++) {
         sigma_calc.reset_vals();
         move_all_knights(forgetting_factor, false);
@@ -26,16 +22,14 @@ void SimulatorMeanRuns::run_simulation(
         if (perform_forgetting) {
             board.make_all_knights_forget(forgetting_factor);
         }
-        // turn_sigma_sum[i] += sigma;
+        turn_sigma_sum[i] += sigma;
         // std::cout<<turn_sigma_sum[i]<<std::endl;
-        std::cout<<sigma<<std::endl;
     }
 
     update_sigma();
     for (int i=n_turns_omit_sigma; i<turns_count; i++) {
-        // turn_sigma_sum[i] += sigma;
+        turn_sigma_sum[i] += sigma;
         // std::cout<<turn_sigma_sum[i]<<std::endl;
-        std::cout<<sigma<<std::endl;
         // std::cout<<i<< ". SIGMA: "<<sigma<<std::endl;
         move_all_knights(forgetting_factor, true);
 
