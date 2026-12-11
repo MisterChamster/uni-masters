@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.31.0)
+cmake_minimum_required(VERSION 3.7.2) #compatible with version of cmake on Euler
 set(CMAKE_CXX_STANDARD 17)
 
 project(Triangle_n
