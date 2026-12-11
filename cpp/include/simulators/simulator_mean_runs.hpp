@@ -7,7 +7,7 @@
 
 
 class SimulatorMeanRuns : public SimulatorBaseRunner {
-public:
+private:
     // Fields (explicit)
     using SimulatorBaseRunner::board;
     using SimulatorBaseRunner::sigma;
@@ -18,6 +18,7 @@ public:
     using SimulatorBaseRunner::calc_winning_prob;
     using SimulatorBaseRunner::move_all_knights;
 
+public:
     // simulator_base.cpp
     using SimulatorBaseRunner::SimulatorBaseRunner;
     using SimulatorBaseRunner::initialize;
