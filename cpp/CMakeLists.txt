@@ -205,9 +205,9 @@ add_executable(mean_runs
     # ${SIGMEANER_DIR}/sig_meaner.cpp
     # ${SIGMEANER_DIR}/file_ops_mean_sigmas.cpp
 
-    # # common
-    # ${COMMONS_DIR}/utils.cpp
-    # ${COMMONS_DIR}/file_ops_common.cpp
+    # common
+    ${COMMONS_DIR}/utils.cpp
+    ${COMMONS_DIR}/file_ops_common.cpp
 )
 target_compile_features(mean_runs PRIVATE cxx_std_17)
 target_include_directories(mean_runs PRIVATE
