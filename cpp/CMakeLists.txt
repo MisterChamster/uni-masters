@@ -177,3 +177,19 @@ target_include_directories(mean_sigmas PRIVATE
     ${INCLUDE_COMMON_DIR})
 set_target_properties(mean_sigmas PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${BUILD_DIR})
+
+
+# ================== MEAN SIGMAS ==================
+add_executable(mean_runs
+    # app
+    ${APPS_DIR}/app_mean_runs/mean_runs.cpp
+)
+target_compile_features(mean_runs PRIVATE cxx_std_17)
+target_include_directories(mean_runs PRIVATE
+    ${INCLUDE_DIR}
+    ${INCLUDE_BOARD_DIR}
+    ${INCLUDE_SIMULATIONS_DIR}
+    ${INCLUDE_MEANSIGMA_DIR}
+    ${INCLUDE_COMMON_DIR})
+set_target_properties(mean_runs PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY ${BUILD_DIR})
