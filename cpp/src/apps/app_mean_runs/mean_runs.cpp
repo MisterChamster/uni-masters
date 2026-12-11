@@ -14,6 +14,11 @@ int main(int argc, char* argv[]) {
     int omit_sigma_turns = 10;
 
     SimulatorMeanRuns simulator_ms;
+    simulator_ms.run_simulation(
+        turns_count,
+        forget_after_N_turns,
+        forgetting_factor,
+        omit_sigma_turns);
 
     return 0;
 }

@@ -29,5 +29,11 @@ public:
     using SimulatorBaseRunner::get_board_ref;
 
     int runs;
-    std::vector<int> turun_sigma_sum;
+    std::vector<double> turun_sigma_sum;
+
+    void run_simulation(
+        int turns_count,
+        int forget_after_N_turns,
+        float forgetting_factor,
+        int omit_sigma_turns=config::DEFAULT_TURNS_OMIT_SIGMA) override;
 };
