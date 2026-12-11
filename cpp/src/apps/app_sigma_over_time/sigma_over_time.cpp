@@ -10,10 +10,6 @@
 
 
 int main(int argc, char* argv[]) {
-    MulRunnerSOT mulrun;
-
-
-
     int board_edge_len = 100;
     int turns_count = 500;
     int forget_after_N_turns = 4;
@@ -22,6 +18,9 @@ int main(int argc, char* argv[]) {
     int omit_sigma_turns = 10;
 
     std::vector<double> knight_probs = {0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0};
+
+
+    MulRunnerSOT mulrunner_sot;
 
     Simulator simulator = Simulator();
     simulator.simulate_sigma_over_time(

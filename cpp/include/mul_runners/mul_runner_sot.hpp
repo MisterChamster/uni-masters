@@ -5,8 +5,8 @@
 
 class MulRunnerSOT : public MulRunnerBase {
 private:
+    using MulRunnerBase::simulator;
 
 public:
-    using MulRunnerBase::simulator;
     MulRunnerSOT();
 };
