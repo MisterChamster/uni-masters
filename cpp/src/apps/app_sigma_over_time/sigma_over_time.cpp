@@ -3,11 +3,17 @@
 #include <vector>
 
 #include "simulator.hpp"
+#include "mul_runner_sot.hpp"
 #include "file_ops_sot_simulations.hpp"
 #include "file_ops_common.hpp"
+#include "mul_runner_sot.hpp"
 
 
 int main(int argc, char* argv[]) {
+    MulRunnerSOT mulrun;
+
+
+
     int board_edge_len = 100;
     int turns_count = 500;
     int forget_after_N_turns = 4;

@@ -14,6 +14,7 @@ set(INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/include")
 set(INCLUDE_BOARD_DIR "${INCLUDE_DIR}/board")
 set(INCLUDE_SIMULATORS_DIR "${INCLUDE_DIR}/simulators")
 set(INCLUDE_SIMULATIONS_DIR "${INCLUDE_DIR}/simulations")
+set(INCLUDE_MULRUNNERS_DIR "${INCLUDE_DIR}/mul_runners")
 set(INCLUDE_MEANSIGMA_DIR "${INCLUDE_DIR}/mean_sigmas")
 set(INCLUDE_COMMON_DIR "${INCLUDE_DIR}/common")
 
@@ -21,6 +22,7 @@ set(INCLUDE_COMMON_DIR "${INCLUDE_DIR}/common")
 set(APPS_DIR "src/apps")
 set(BOARD_DIR "src/board")
 set(SIMULATOR_DIR "src/simulator")
+set(MULRUNNERS_DIR "src/mul_runners")
 set(FILEOPS_DIR "src/file_ops")
 set(SOTDATAFILE_DIR "src/sot_data_file")
 set(SIGMEANER_DIR "src/sig_meaner")
@@ -130,6 +132,10 @@ add_executable(sigma_over_time
     ${SIMULATOR_DIR}/simulator_simulations.cpp
     ${SIMULATOR_DIR}/file_ops_sot_simulations.cpp
 
+    # mul_runners
+    ${MULRUNNERS_DIR}/mul_runner_base.cpp
+    ${MULRUNNERS_DIR}/mul_runner_sot.cpp
+
     # common
     ${COMMONS_DIR}/utils.cpp
     ${COMMONS_DIR}/file_ops_common.cpp
@@ -140,6 +146,7 @@ target_include_directories(sigma_over_time PRIVATE
     ${INCLUDE_BOARD_DIR}
     ${INCLUDE_SIMULATORS_DIR}
     ${INCLUDE_SIMULATIONS_DIR}
+    ${INCLUDE_MULRUNNERS_DIR}
     ${INCLUDE_COMMON_DIR})
 set_target_properties(sigma_over_time PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${BUILD_DIR})
