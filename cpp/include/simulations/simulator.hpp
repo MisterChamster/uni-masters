@@ -32,14 +32,6 @@ public:
     using SimulatorBaseRunner::run_simulation;
     using SimulatorBaseRunner::run_simulation_write;
 
-    // simulator.cpp
-    void TESTrun_simulation_out_sigmas_CALC_OMIT_SIGMA(
-        int turns_count,
-        int forget_after_N_turns,
-        float forgetting_factor,
-        std::filesystem::path save_path,
-        int omit_sigma_turns=config::DEFAULT_TURNS_OMIT_SIGMA);
-
     // simulator_simulations.cpp
     void simulate_example_sigma_over_time_normal(
         int board_edge_len,
