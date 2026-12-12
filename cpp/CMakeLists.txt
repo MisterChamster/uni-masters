@@ -31,6 +31,7 @@ set(COMMONS_DIR "src/common")
 set(SIMULATORS_DIR "src/simulators")
 set(SIMULATOR_BASE_DIR "${SIMULATORS_DIR}/simulator_base")
 set(SIMULATOR_BASERUNNER_DIR "${SIMULATORS_DIR}/simulator_base_runner")
+set(SIMULATOR_CALCOMITSIGMA_DIR "${SIMULATORS_DIR}/simulator_calc_omitted_sigma")
 set(SIMULATOR_MEANRUNS_DIR "${SIMULATORS_DIR}/simulator_mean_runs")
 
 
@@ -93,6 +94,13 @@ add_executable(example_sigma_over_time
     # simulators/simulator_base_runner
     ${SIMULATOR_BASERUNNER_DIR}/simulator_base_runner.cpp
 
+    # simulators/simulator_calc_omitted_sigma
+    ${SIMULATOR_CALCOMITSIGMA_DIR}/simulator_calc_omitted_sigma.cpp
+
+    # mul_runners
+    ${MULRUNNERS_DIR}/mul_runner_base.cpp
+    ${MULRUNNERS_DIR}/mul_runner_esot.cpp
+
     # simulator
     ${SIMULATOR_DIR}/file_ops_sot_simulations.cpp
 
@@ -106,6 +114,7 @@ target_include_directories(example_sigma_over_time PRIVATE
     ${INCLUDE_BOARD_DIR}
     ${INCLUDE_SIMULATORS_DIR}
     ${INCLUDE_SIMULATIONS_DIR}
+    ${INCLUDE_MULRUNNERS_DIR}
     ${INCLUDE_COMMON_DIR})
 set_target_properties(example_sigma_over_time PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${BUILD_DIR})
