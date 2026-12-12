@@ -48,11 +48,4 @@ public:
         float forgetting_factor,
         std::filesystem::path project_path,
         int omit_sigma_turns=config::DEFAULT_TURNS_OMIT_SIGMA);
-    void simulate_example_sigma_over_time_calc_when_omit(
-        int board_edge_len,
-        int turns_count,
-        int forget_after_N_turns,
-        float forgetting_factor,
-        std::filesystem::path project_path,
-        int omit_sigma_turns=config::DEFAULT_TURNS_OMIT_SIGMA);
 };
