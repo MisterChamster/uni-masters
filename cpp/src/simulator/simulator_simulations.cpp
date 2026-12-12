@@ -23,7 +23,7 @@ void Simulator::simulate_example_sigma_over_time_normal(
         std::filesystem::path file_path = join_path_with_filename(save_dir, filename);
 
         initialize(board_edge_len, curr_p);
-        run_simulation_out_sigmas(
+        run_simulation_write(
             turns_count,
             forget_after_N_turns,
             forgetting_factor,
