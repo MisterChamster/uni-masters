@@ -5,7 +5,7 @@
 #include "simulator_calc_omitted_sigma.hpp"
 
 
-void SimulatorBaseRunner::run_simulation_write(
+void SimulatorCalcOmittedSigma::run_simulation_write(
         int turns_count,
         int forget_after_N_turns,
         float forgetting_factor,

@@ -9,5 +9,6 @@ class MulRunnerBase {
 public:
     std::unique_ptr<SimulatorBaseRunner> simulator;
 
+    MulRunnerBase() = default;
     explicit MulRunnerBase(std::unique_ptr<SimulatorBaseRunner> s);
 };

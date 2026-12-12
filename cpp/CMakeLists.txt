@@ -85,10 +85,12 @@ add_executable(example_sigma_over_time
     ${BOARD_DIR}/board_construct_reset.cpp
     ${BOARD_DIR}/board_node.cpp
 
-    # simulators
+    # simulators/simulator_base
     ${SIMULATOR_BASE_DIR}/sigma_calc.cpp
     ${SIMULATOR_BASE_DIR}/simulator_base.cpp
     ${SIMULATOR_BASE_DIR}/simulator_base_lifecycle.cpp
+
+    # simulators/simulator_base_runner
     ${SIMULATOR_BASERUNNER_DIR}/simulator_base_runner.cpp
 
     # simulator
