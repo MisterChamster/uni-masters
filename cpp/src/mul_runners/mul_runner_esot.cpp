@@ -11,3 +11,13 @@ MulRunnerESOT::MulRunnerESOT(bool calc_sigma_when_omitted) {
     else
         simulator = std::make_unique<SimulatorBaseRunner>();
 }
+
+void MulRunnerESOT::simulate_example_sigma_over_time(
+    int board_edge_len,
+    int turns_count,
+    int forget_after_N_turns,
+    float forgetting_factor,
+    std::filesystem::path project_path,
+    int omit_sigma_turns) {
+
+}

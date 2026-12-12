@@ -1,6 +1,5 @@
 #pragma once
 
-#include <vector>
 #include <filesystem>
 
 #include "mul_runner_base.hpp"
@@ -14,4 +13,11 @@ private:
 public:
     explicit MulRunnerESOT(bool calc_sigma_when_omitted);
 
+    void simulate_example_sigma_over_time(
+        int board_edge_len,
+        int turns_count,
+        int forget_after_N_turns,
+        float forgetting_factor,
+        std::filesystem::path project_path,
+        int omit_sigma_turns);
 };
