@@ -4,6 +4,8 @@
 #include "board.hpp"
 #include "board_printer.hpp"
 #include "simulator_base_runner.hpp"
+#include "mul_runner_base.hpp"
+#include "mul_runner_esot.hpp"
 // #include "file_ops_sot_simulations.hpp"
 #include "file_ops_common.hpp"
 
@@ -28,6 +30,10 @@ int main(int argc, char* argv[]) {
     int turns_count          = std::stoi(argv[3]);
     float forgetting_factor  = std::stof(argv[4]);
     int forget_after_N_turns = std::stoi(argv[5]);
+
+    MulRunnerESOT mulrunner = MulRunnerESOT(false);
+    Board &board_rf = mulrunner.get_board_ref();
+    Board *board_pr = mulrunner.get_board_ptr();
 
     SimulatorBaseRunner simulator = SimulatorBaseRunner(
         board_edge_len,
