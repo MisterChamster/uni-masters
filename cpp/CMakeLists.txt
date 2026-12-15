@@ -13,7 +13,6 @@ set(BUILD_DIR "${CMAKE_SOURCE_DIR}/../build")
 set(INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/include")
 set(INCLUDE_BOARD_DIR "${INCLUDE_DIR}/board")
 set(INCLUDE_SIMULATORS_DIR "${INCLUDE_DIR}/simulators")
-set(INCLUDE_SIMULATIONS_DIR "${INCLUDE_DIR}/simulations")
 set(INCLUDE_MULRUNNERS_DIR "${INCLUDE_DIR}/mul_runners")
 set(INCLUDE_MEANSIGMA_DIR "${INCLUDE_DIR}/mean_sigmas")
 set(INCLUDE_COMMON_DIR "${INCLUDE_DIR}/common")
@@ -21,7 +20,6 @@ set(INCLUDE_COMMON_DIR "${INCLUDE_DIR}/common")
 # src
 set(APPS_DIR "src/apps")
 set(BOARD_DIR "src/board")
-set(SIMULATOR_DIR "src/simulator")
 set(MULRUNNERS_DIR "src/mul_runners")
 set(FILEOPS_DIR "src/file_ops")
 set(SOTDATAFILE_DIR "src/sot_data_file")
@@ -52,8 +50,8 @@ add_executable(main_testing
     ${SIMULATOR_BASE_DIR}/simulator_base_lifecycle.cpp
     ${SIMULATOR_BASERUNNER_DIR}/simulator_base_runner.cpp
 
-    # simulator
-    ${SIMULATOR_DIR}/file_ops_mulrunners.cpp
+    # mul_runners
+    ${MULRUNNERS_DIR}/file_ops_mulrunners.cpp
 
     # common
     ${COMMONS_DIR}/utils.cpp
@@ -66,7 +64,7 @@ target_include_directories(main_testing PRIVATE
     ${INCLUDE_DIR}
     ${INCLUDE_BOARD_DIR}
     ${INCLUDE_SIMULATORS_DIR}
-    ${INCLUDE_SIMULATIONS_DIR}
+    ${INCLUDE_MULRUNNERS_DIR}
     ${INCLUDE_COMMON_DIR})
 # Exec locations
 set_target_properties(main_testing PROPERTIES
@@ -98,9 +96,7 @@ add_executable(example_sigma_over_time
     # mul_runners
     ${MULRUNNERS_DIR}/mul_runner_base.cpp
     ${MULRUNNERS_DIR}/mul_runner_esot.cpp
-
-    # simulator
-    ${SIMULATOR_DIR}/file_ops_mulrunners.cpp
+    ${MULRUNNERS_DIR}/file_ops_mulrunners.cpp
 
     # common
     ${COMMONS_DIR}/utils.cpp
@@ -111,7 +107,6 @@ target_include_directories(example_sigma_over_time PRIVATE
     ${INCLUDE_DIR}
     ${INCLUDE_BOARD_DIR}
     ${INCLUDE_SIMULATORS_DIR}
-    ${INCLUDE_SIMULATIONS_DIR}
     ${INCLUDE_MULRUNNERS_DIR}
     ${INCLUDE_COMMON_DIR})
 set_target_properties(example_sigma_over_time PROPERTIES
@@ -135,12 +130,10 @@ add_executable(sigma_over_time
     ${SIMULATOR_BASE_DIR}/simulator_base_lifecycle.cpp
     ${SIMULATOR_BASERUNNER_DIR}/simulator_base_runner.cpp
 
-    # simulator
-    ${SIMULATOR_DIR}/file_ops_mulrunners.cpp
-
     # mul_runners
     ${MULRUNNERS_DIR}/mul_runner_base.cpp
     ${MULRUNNERS_DIR}/mul_runner_sot.cpp
+    ${MULRUNNERS_DIR}/file_ops_mulrunners.cpp
 
     # common
     ${COMMONS_DIR}/utils.cpp
@@ -151,7 +144,6 @@ target_include_directories(sigma_over_time PRIVATE
     ${INCLUDE_DIR}
     ${INCLUDE_BOARD_DIR}
     ${INCLUDE_SIMULATORS_DIR}
-    ${INCLUDE_SIMULATIONS_DIR}
     ${INCLUDE_MULRUNNERS_DIR}
     ${INCLUDE_COMMON_DIR})
 set_target_properties(sigma_over_time PROPERTIES
@@ -178,7 +170,6 @@ target_compile_features(mean_sigmas PRIVATE cxx_std_17)
 target_include_directories(mean_sigmas PRIVATE
     ${INCLUDE_DIR}
     ${INCLUDE_BOARD_DIR}
-    ${INCLUDE_SIMULATIONS_DIR}
     ${INCLUDE_MEANSIGMA_DIR}
     ${INCLUDE_COMMON_DIR})
 set_target_properties(mean_sigmas PROPERTIES
