@@ -2,7 +2,6 @@
 #include <filesystem>
 
 #include "sig_meaner.hpp"
-#include "file_ops_sot_simulations.hpp"
 #include "file_ops_common.hpp"
 #include "config.hpp"
 

@@ -3,8 +3,8 @@
 
 #include "board.hpp"
 #include "board_printer.hpp"
-#include "simulator.hpp"
-#include "file_ops_sot_simulations.hpp"
+// #include "simulator.hpp"
+// #include "file_ops_sot_simulations.hpp"
 #include "file_ops_common.hpp"
 
 
@@ -30,15 +30,15 @@ int main(int argc, char* argv[]) {
     int forget_after_N_turns = std::stoi(argv[5]);
 
 
-    Simulator simulator = Simulator(
-        board_edge_len,
-        knight_probability);
-    Board& board_ref = simulator.get_board_ref();
-    std::cout<<std::endl;
-    std::cout<<std::endl;
-    std::cout<<std::endl;
-    std::cout<<std::endl;
-    BoardPrinter::print_knight_nodes(board_ref);
+    // Simulator simulator = Simulator(
+    //     board_edge_len,
+    //     knight_probability);
+    // Board& board_ref = simulator.get_board_ref();
+    // std::cout<<std::endl;
+    // std::cout<<std::endl;
+    // std::cout<<std::endl;
+    // std::cout<<std::endl;
+    // BoardPrinter::print_knight_nodes(board_ref);
     std::cout<<std::endl;
     std::cout<<"FDBFJKFBDVHASBCHA"<<std::endl;
     std::cout<<std::endl;

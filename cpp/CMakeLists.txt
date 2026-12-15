@@ -53,7 +53,7 @@ add_executable(main_testing
     ${SIMULATOR_BASERUNNER_DIR}/simulator_base_runner.cpp
 
     # simulator
-    ${SIMULATOR_DIR}/file_ops_sot_simulations.cpp
+    ${SIMULATOR_DIR}/file_ops_mulrunners.cpp
 
     # common
     ${COMMONS_DIR}/utils.cpp
@@ -100,7 +100,7 @@ add_executable(example_sigma_over_time
     ${MULRUNNERS_DIR}/mul_runner_esot.cpp
 
     # simulator
-    ${SIMULATOR_DIR}/file_ops_sot_simulations.cpp
+    ${SIMULATOR_DIR}/file_ops_mulrunners.cpp
 
     # common
     ${COMMONS_DIR}/utils.cpp
@@ -136,7 +136,7 @@ add_executable(sigma_over_time
     ${SIMULATOR_BASERUNNER_DIR}/simulator_base_runner.cpp
 
     # simulator
-    ${SIMULATOR_DIR}/file_ops_sot_simulations.cpp
+    ${SIMULATOR_DIR}/file_ops_mulrunners.cpp
 
     # mul_runners
     ${MULRUNNERS_DIR}/mul_runner_base.cpp
