@@ -3,7 +3,7 @@
 
 #include "board.hpp"
 #include "board_printer.hpp"
-// #include "simulator.hpp"
+#include "simulator_base_runner.hpp"
 // #include "file_ops_sot_simulations.hpp"
 #include "file_ops_common.hpp"
 
@@ -29,23 +29,22 @@ int main(int argc, char* argv[]) {
     float forgetting_factor  = std::stof(argv[4]);
     int forget_after_N_turns = std::stoi(argv[5]);
 
-
-    // Simulator simulator = Simulator(
-    //     board_edge_len,
-    //     knight_probability);
-    // Board& board_ref = simulator.get_board_ref();
-    // std::cout<<std::endl;
-    // std::cout<<std::endl;
-    // std::cout<<std::endl;
-    // std::cout<<std::endl;
-    // BoardPrinter::print_knight_nodes(board_ref);
+    SimulatorBaseRunner simulator = SimulatorBaseRunner(
+        board_edge_len,
+        knight_probability);
+    Board& board_ref = simulator.get_board_ref();
     std::cout<<std::endl;
-    std::cout<<"FDBFJKFBDVHASBCHA"<<std::endl;
+    std::cout<<std::endl;
+    std::cout<<std::endl;
+    std::cout<<std::endl;
+    BoardPrinter::print_board_trianglar_wins(board_ref);
+    std::cout<<std::endl;
+    std::cout<<"BREAKLINE"<<std::endl;
     std::cout<<std::endl;
 
-    // simulator.run_simulation(turns_count, forget_after_N_turns, forgetting_factor);
+    simulator.run_simulation(turns_count, forget_after_N_turns, forgetting_factor);
 
-    // BoardPrinter::print_board_trianglar_wins(board_ref, ".");
+    BoardPrinter::print_board_trianglar_wins(board_ref);
     std::cout<<std::endl;
     return 0;
 }
