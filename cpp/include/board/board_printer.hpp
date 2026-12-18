@@ -16,4 +16,5 @@ public:
         const Board& board,
         int index);
     static void print_knight_nodes(const Board& board);
+    static void print_position_wins(const Board& board);
 };

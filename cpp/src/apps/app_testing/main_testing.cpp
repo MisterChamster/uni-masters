@@ -43,13 +43,14 @@ int main(int argc, char* argv[]) {
     std::cout<<std::endl;
     std::cout<<std::endl;
     std::cout<<std::endl;
-    BoardPrinter::print_board_trianglar_wins(board_ref);
+    // BoardPrinter::print_board_trianglar_wins(board_ref);
     std::cout<<std::endl;
     std::cout<<"BREAKLINE"<<std::endl;
     std::cout<<std::endl;
 
     simulator.run_simulation(turns_count, forget_after_N_turns, forgetting_factor);
 
+    BoardPrinter::print_position_wins(board_ref);
     BoardPrinter::print_board_trianglar_wins(board_ref);
     std::cout<<std::endl;
     return 0;

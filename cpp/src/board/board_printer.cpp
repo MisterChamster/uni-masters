@@ -151,3 +151,17 @@ void BoardPrinter::print_knight_nodes(const Board& board) {
         std::cout<<knight<<std::endl;
     }
 }
+
+void BoardPrinter::print_position_wins(const Board& board) {
+    int edge_length = board.get_edge_len();
+
+    std::cout<<"Hello position wins!\n";
+    for (int i=0; i<edge_length; i++) {
+        for (int j=0; j<edge_length; j++) {
+            int node_index = i*edge_length+j;
+            int wins = board.get_node_wins(node_index);
+            std::cout<<i<<" "<<j<<" "<<wins<<std::endl;
+        }
+        std::cout<<std::endl;
+    }
+}
