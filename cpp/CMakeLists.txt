@@ -7,10 +7,12 @@ project(Triangle_n
 )
 
 # ====== Variables ======
-set(BUILD_DIR "${CMAKE_SOURCE_DIR}/../build")
+set(PROJECT_DIR "${CMAKE_SOURCE_DIR}/..")
+set(BUILD_DIR "${PROJECT_DIR}/build")
 
 # include
 set(INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/include")
+
 set(INCLUDE_BOARD_DIR "${INCLUDE_DIR}/board")
 set(INCLUDE_SIMULATORS_DIR "${INCLUDE_DIR}/simulators")
 set(INCLUDE_MULRUNNERS_DIR "${INCLUDE_DIR}/mul_runners")
@@ -18,15 +20,17 @@ set(INCLUDE_MEANSIGMA_DIR "${INCLUDE_DIR}/mean_sigmas")
 set(INCLUDE_COMMON_DIR "${INCLUDE_DIR}/common")
 
 # src
-set(APPS_DIR "src/apps")
-set(BOARD_DIR "src/board")
-set(MULRUNNERS_DIR "src/mul_runners")
-set(FILEOPS_DIR "src/file_ops")
-set(SOTDATAFILE_DIR "src/sot_data_file")
-set(SIGMEANER_DIR "src/sig_meaner")
-set(COMMONS_DIR "src/common")
+set(SRC_DIR "${PROJECT_DIR}/cpp/src")
 
-set(SIMULATORS_DIR "src/simulators")
+set(APPS_DIR "${SRC_DIR}/apps")
+set(BOARD_DIR "${SRC_DIR}/board")
+set(MULRUNNERS_DIR "${SRC_DIR}/mul_runners")
+set(FILEOPS_DIR "${SRC_DIR}/file_ops")
+set(SOTDATAFILE_DIR "${SRC_DIR}/sot_data_file")
+set(SIGMEANER_DIR "${SRC_DIR}/sig_meaner")
+set(COMMONS_DIR "${SRC_DIR}/common")
+
+set(SIMULATORS_DIR "${SRC_DIR}/simulators")
 set(SIMULATOR_BASE_DIR "${SIMULATORS_DIR}/simulator_base")
 set(SIMULATOR_BASERUNNER_DIR "${SIMULATORS_DIR}/simulator_base_runner")
 set(SIMULATOR_CALCOMITSIGMA_DIR "${SIMULATORS_DIR}/simulator_calc_omitted_sigma")
