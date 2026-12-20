@@ -45,6 +45,7 @@ add_executable(main_testing
     # board
     ${BOARD_DIR}/board.cpp
     ${BOARD_DIR}/board_printer.cpp
+    ${BOARD_DIR}/board_saver.cpp
     ${BOARD_DIR}/board_construct_reset.cpp
     ${BOARD_DIR}/board_node.cpp
 
@@ -53,9 +54,12 @@ add_executable(main_testing
     ${SIMULATOR_BASE_DIR}/simulator_base.cpp
     ${SIMULATOR_BASE_DIR}/simulator_base_lifecycle.cpp
     ${SIMULATOR_BASERUNNER_DIR}/simulator_base_runner.cpp
+    ${SIMULATOR_CALCOMITSIGMA_DIR}/simulator_calc_omitted_sigma.cpp
 
     # mul_runners
     ${MULRUNNERS_DIR}/file_ops_mulrunners.cpp
+    ${MULRUNNERS_DIR}/mul_runner_base.cpp
+    ${MULRUNNERS_DIR}/mul_runner_esot.cpp
 
     # common
     ${COMMONS_DIR}/utils.cpp
@@ -187,7 +191,7 @@ add_executable(mean_runs
 
     # board
     ${BOARD_DIR}/board.cpp
-    # ${BOARD_DIR}/board_printer.cpp
+    ${BOARD_DIR}/board_printer.cpp
     ${BOARD_DIR}/board_construct_reset.cpp
     ${BOARD_DIR}/board_node.cpp
 
