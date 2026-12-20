@@ -7,3 +7,5 @@ CMAKE_DIR="$PROJECT_DIR/cpp"
 
 cmake -S "$CMAKE_DIR" -B "$BUILD_DIR"
 cmake --build "$BUILD_DIR" --clean-first -j
+# build on euler
+# cmake --build "$BUILD_DIR" --clean-first
