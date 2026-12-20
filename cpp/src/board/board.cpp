@@ -38,6 +38,10 @@ bool Board::is_board_node_knight(int index) const {
     return board_nodes[index]->get_is_knight();
 }
 
+int Board::get_node_wins(int index) const {
+    return board_nodes[index]->get_wins();
+}
+
 int* Board::get_neighbors(int index) const {
     static int neighbors[neighbors_count];
 

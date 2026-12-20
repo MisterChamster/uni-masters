@@ -40,7 +40,7 @@ public:
         int turns_count,
         int forget_after_N_turns,
         float forgetting_factor,
-        int omit_sigma_turns=config::DEFAULT_TURNS_OMIT_SIGMA) {
+        int omit_sigma_turns=config::DEFAULT_TURNS_OMIT_SIGMA) override {
             throw std::logic_error("NOT IMPLEMENTED");};
     void run_simulation_write(
         int turns_count,
